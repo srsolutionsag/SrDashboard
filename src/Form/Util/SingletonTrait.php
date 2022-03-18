@@ -26,7 +26,15 @@ trait SingletonTrait
         return self::$singleton_instance;
     }
 
-    protected function __construct() {}
+    /**
+     * prevents public initialization but keeps compatibility
+     * to classes the trait is used in.
+     */
+    protected function __construct()
+    {
+        parent::__construct();
+    }
+
     protected function __wakeup() {}
     protected function __clone() {}
 }
