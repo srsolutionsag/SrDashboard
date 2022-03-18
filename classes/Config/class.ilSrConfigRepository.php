@@ -25,16 +25,25 @@ class ilSrConfigRepository implements IConfigRepository
         $this->database = $database;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function get() : IConfig
     {
         return new Config([]);
     }
 
+    /**
+     * @inheritdoc
+     */
     public function store(IConfig $config) : bool
     {
         return true;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function reset(IConfig $config) : IConfig
     {
         return new Config([]);

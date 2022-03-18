@@ -11,12 +11,23 @@ use ILIAS\Refinery\Factory as Refinery;
 use ILIAS\UI\Component\Input\Container\Form\Factory as FormFactory;
 use ILIAS\UI\Component\Input\Container\Form\Form as UIForm;
 use ILIAS\UI\Component\Input\Field\Factory as FieldFactory;
+use Closure;
 
 /**
  * @author Thibeau Fuhrer <thibeau@sr.solutions>
  */
 class ConfigFormBuilder extends AbstractFormBuilder
 {
+    public const INPUT_METADATA_SET = 'config_input_metadata_set';
+    public const INPUT_TITLE = 'config_input_title';
+
+    protected const INPUT_METADATA_SET_INFO = 'config_input_metadata_set_info';
+
+    /**
+     * @var string
+     */
+    protected $ajax_source;
+
     /**
      * @var IConfig
      */
@@ -29,6 +40,7 @@ class ConfigFormBuilder extends AbstractFormBuilder
      * @param Refinery     $refinery
      * @param IConfig      $config
      * @param string       $form_action
+     * @param string       $ajax_source
      */
     public function __construct(
         ITranslator $translator,
@@ -36,9 +48,12 @@ class ConfigFormBuilder extends AbstractFormBuilder
         FieldFactory $fields,
         Refinery $refinery,
         IConfig $config,
-        string $form_action
+        string $form_action,
+        string $ajax_source
     ) {
         parent::__construct($translator, $forms, $fields, $refinery, $form_action);
+
+        $this->ajax_source = $ajax_source;
         $this->config = $config;
     }
 
@@ -47,11 +62,83 @@ class ConfigFormBuilder extends AbstractFormBuilder
      */
     public function getForm() : UIForm
     {
-        $inputs = [];
+        $inputs[IConfig::CNF_TITLE] = $this->fields->text(
+            $this->translator->txt(self::INPUT_TITLE)
+        )->withValue(
+            $this->config->getTitle() ?? ''
+        );
+
+        $inputs[IConfig::CNF_METADATA_SET] = $this->fields->tag(
+            $this->translator->txt(self::INPUT_METADATA_SET),
+            [], // all values are user-generated
+            $this->translator->txt(self::INPUT_METADATA_SET_INFO)
+        )->withAdditionalOnLoadCode(
+            $this->getAjaxMetadataClosure()
+        )->withValue(
+            $this->config->getMetadataSet()
+        )->withRequired(true);
 
         return $this->forms->standard(
             $this->form_action,
             $inputs
         );
+    }
+
+    /**
+     * Extends a tag-input instance to load tags or options from the ajax
+     * source of this class. The ajax source must return array[], whereas
+     * the sub-arrays have the keys 'value', 'display', and 'searchBy'.
+     */
+    protected function getAjaxMetadataClosure() : Closure
+    {
+        // ILIAS 6 does not yet use the tagify library and without
+        // it the ajax source cannot be implemented.
+        if (version_compare(ILIAS_VERSION_NUMERIC, '7.0', '<')) {
+            return static function ($id) {
+            };
+        }
+
+        return function ($id) {
+            return "
+                var {$id}_requests = [];
+                let searchMetadata = async function (event) {
+                    let tag = il.UI.Input.tagInput.getTagifyInstance('$id')
+                    let value = event.detail.value;
+
+                    // abort if value has not at least two characters.
+                    // if (1 < value.length) { return; }
+
+                    // show the loading animation and hide the suggestions.
+                    tag.loading(true);
+                    tag.dropdown.hide();
+
+                    // kill the last request before starting a new one.
+                    if (0 < {$id}_requests.length) {
+                        for (let i = 0; i < {$id}_requests.length; i++) {
+                            {$id}_requests[i].abort();
+                        }
+                    }
+
+                    // fetch suggestions asynchronously and store the
+                    // current request in the array.
+                    {$id}_requests.push($.ajax({
+                        type: 'GET',
+                        url: encodeURI('$this->ajax_source' + '&term=' + value),
+                        success: response => {
+                            // update whitelist, hide loading animation and
+                            // show the suggestions.
+                            tag.settings.whitelist = response;
+                            tag.loading(false);
+                            tag.dropdown.show();
+                        },
+                    }));
+                }
+
+                $(document).ready(function () {
+                    let tag = il.UI.Input.tagInput.getTagifyInstance('$id');
+                    tag.on('input', searchMetadata);
+                });
+            ";
+        };
     }
 }

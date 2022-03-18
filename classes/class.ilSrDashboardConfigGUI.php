@@ -21,20 +21,19 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
     {
         global $DIC;
 
-        if (strtolower(ilSrLifeCycleManagerDispatcher::class) === $DIC->ctrl()->getNextClass($this)) {
+        if (strtolower(ilSrConfigGUI::class) === $DIC->ctrl()->getNextClass($this)) {
             // forward the request to the plugin dispatcher if it's ilCtrl's
             // next command class, because this means a further command class
             // is already provided.
-            $DIC->ctrl()->forwardCommand(new ilSrLifeCycleManagerDispatcher());
+            $DIC->ctrl()->forwardCommand(new ilSrConfigGUI());
         } else {
             // whenever ilCtrl's next class is not the plugin dispatcher the
             // request comes from ILIAS (ilAdministrationGUI) itself, in which
             // case the request is redirected to the plugins actual config GUI.
             $DIC->ctrl()->redirectByClass(
-                [ilSrLifeCycleManagerDispatcher::class, ilSrConfigGUI::class],
+                [ilSrConfigGUI::class, ilSrConfigGUI::class],
                 ilSrConfigGUI::CMD_INDEX
             );
         }
     }
-
 }

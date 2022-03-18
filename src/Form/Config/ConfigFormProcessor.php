@@ -9,6 +9,7 @@ use srag\Plugins\SrDashboard\Config\IConfigRepository;
 use srag\Plugins\SrDashboard\Config\Config;
 use Psr\Http\Message\ServerRequestInterface;
 use ILIAS\UI\Component\Input\Container\Form\Form as UIForm;
+use srag\Plugins\SrDashboard\Config\IConfig;
 
 /**
  * @author Thibeau Fuhrer <thibeau@sr.solutions>
@@ -39,9 +40,7 @@ class ConfigFormProcessor extends AbstractFormProcessor
      */
     protected function isValid(array $post_data) : bool
     {
-        // the submitted form_data is always valid, as it's
-        // possible all inputs were unchecked or removed.
-        return true;
+        return !empty($post_data[IConfig::CNF_METADATA_SET]);
     }
 
     /**
@@ -50,7 +49,10 @@ class ConfigFormProcessor extends AbstractFormProcessor
     protected function processData(array $post_data) : void
     {
         $this->repository->store(
-            new Config([])
+            new Config(
+                $post_data[IConfig::CNF_METADATA_SET],
+                $post_data[IConfig::CNF_TITLE] ?? null
+            )
         );
     }
 }

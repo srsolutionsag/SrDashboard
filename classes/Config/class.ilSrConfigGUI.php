@@ -6,7 +6,11 @@ use srag\Plugins\SrDashboard\Form\Config\ConfigFormProcessor;
 use srag\Plugins\SrDashboard\Form\Config\ConfigFormBuilder;
 use srag\Plugins\SrDashboard\ICommandClass;
 use srag\Plugins\SrDashboard\ITranslator;
+use srag\Plugins\SrDashboard\Config\IConfigRepository;
 use Psr\Http\Message\ServerRequestInterface;
+use ILIAS\HTTP\Response\Sender\ResponseSendingException;
+use ILIAS\Filesystem\Stream\Streams;
+use ILIAS\DI\HTTPServices;
 use ILIAS\DI\UIServices;
 
 /**
@@ -16,6 +20,7 @@ use ILIAS\DI\UIServices;
  */
 class ilSrConfigGUI implements ICommandClass
 {
+    public const CMD_SEARCH = 'searchMetadata';
     public const CMD_INDEX = 'index';
     public const CMD_SAVE = 'save';
 
@@ -27,7 +32,7 @@ class ilSrConfigGUI implements ICommandClass
     protected $form_builder;
 
     /**
-     * @var ilSrConfigRepository
+     * @var IConfigRepository
      */
     protected $repository;
 
@@ -40,6 +45,11 @@ class ilSrConfigGUI implements ICommandClass
      * @var ServerRequestInterface
      */
     protected $request;
+
+    /**
+     * @var HTTPServices
+     */
+    protected $http;
 
     /**
      * @var ilCtrl
@@ -59,18 +69,20 @@ class ilSrConfigGUI implements ICommandClass
         global $DIC;
 
         $this->request = $DIC->http()->request();
+        $this->http = $DIC->http();
         $this->ctrl = $DIC->ctrl();
         $this->ui = $DIC->ui();
 
         $this->translator = ilSrDashboardPlugin::getInstance();
-        $this->repository = new ilSrConfigRepository($DIC->database());
+        $this->repository = new ilSrDashboardRepository($DIC->database());
         $this->form_builder = new ConfigFormBuilder(
             $this->translator,
             $DIC->ui()->factory()->input()->container()->form(),
             $DIC->ui()->factory()->input()->field(),
             $DIC->refinery(),
-            $this->repository->get(),
-            $this->getFormAction()
+            $this->repository->config()->get(),
+            $this->getFormAction(),
+            $this->getAjaxSource()
         );
     }
 
@@ -79,7 +91,17 @@ class ilSrConfigGUI implements ICommandClass
      */
     public function executeCommand() : void
     {
+        $cmd = $this->ctrl->getCmd(self::CMD_INDEX);
+        switch ($cmd) {
+            case self::CMD_SEARCH:
+            case self::CMD_INDEX:
+            case self::CMD_SAVE:
+                $this->{$cmd}();
+                break;
 
+            default:
+                throw new LogicException("Command '$cmd' is not yet implemented.");
+        }
     }
 
     /**
@@ -123,6 +145,44 @@ class ilSrConfigGUI implements ICommandClass
             $this->ui->renderer()->render(
                 $processor->getProcessedForm()
             )
+        );
+    }
+
+    /**
+     * Finds possible metadata asynchronously for the requested term
+     * and sends the result as a json response.
+     *
+     * @throws ResponseSendingException
+     */
+    protected function searchMetadata() : void
+    {
+        $body = $this->request->getQueryParams();
+        $term = $body['term'] ?? '';
+
+        $this->http->saveResponse(
+            $this->http
+                ->response()
+                ->withBody(Streams::ofString(json_encode(
+                    $this->repository->getMetadataByTerm($term)
+                )))
+                ->withHeader('Content-Type', 'application/json; charset=utf-8')
+        );
+
+        $this->http->sendResponse();
+        $this->http->close();
+
+    }
+
+    /**
+     * @return string
+     */
+    protected function getAjaxSource() : string
+    {
+        return $this->ctrl->getLinkTargetByClass(
+            self::class,
+            self::CMD_SEARCH,
+            "",
+            true
         );
     }
 

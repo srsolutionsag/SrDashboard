@@ -1,1 +1,5 @@
 msg_config_success#:#Konfiguration erfolgreich aktualisiert.
+
+config_input_title#:#Individueller Titel
+config_input_metadata_set#:#Metadaten-Set
+config_input_metadata_set_info#:#Diese Metadaten-Sets werden von der Tabelle im Dashboard berücksichtigt.
