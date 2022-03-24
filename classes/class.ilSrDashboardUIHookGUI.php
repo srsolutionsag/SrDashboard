@@ -20,7 +20,22 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
     public function getHTML($a_comp, $a_part, $a_par = []) : array
     {
         if (self::COMP_DASHBOARD === $a_comp && self::MAIN_CONTENT === $a_part) {
-            return $this->replace('hello world');
+            global $DIC;
+
+            $repository = new ilSrDashboardRepository($DIC->database());
+
+            return $this->replace(
+                (new ilSrDashboardListGUI(
+                    ilSrDashboardPlugin::getInstance(),
+                    $repository->metadata(),
+                    $repository->config()->get(),
+                    $DIC->http()->request(),
+                    $DIC->ui()->factory(),
+                    $DIC->ui()->renderer(),
+                    new ilPDSelectedItemsBlockMembershipsProvider($DIC->user()),
+                    $DIC->ctrl()
+                ))->render()
+            );
         }
 
         return [];

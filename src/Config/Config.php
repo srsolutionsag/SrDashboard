@@ -20,13 +20,31 @@ class Config implements IConfig
     protected $metadata_set;
 
     /**
+     * @var string|null
+     */
+    protected $default_filter;
+
+    /**
+     * @var string[]
+     */
+    protected $visible_obj_types;
+
+    /**
      * @param array       $metadata_set
+     * @param string[]    $visible_obj_types
+     * @param string|null $default_filter
      * @param string|null $title
      */
-    public function __construct(array $metadata_set, string $title = null)
-    {
-        $this->metadata_set = $metadata_set;
+    public function __construct(
+        array $metadata_set,
+        array $visible_obj_types = [],
+        string $default_filter = null,
+        string $title = null
+    ) {
         $this->title = $title;
+        $this->metadata_set = $metadata_set;
+        $this->default_filter = $default_filter;
+        $this->visible_obj_types = $visible_obj_types;
     }
 
     /**
@@ -40,7 +58,7 @@ class Config implements IConfig
     /**
      * @inheritdoc
      */
-    public function setTitle(string $title) : IConfig
+    public function setTitle(?string $title) : IConfig
     {
         $this->title = $title;
         return $this;
@@ -60,6 +78,40 @@ class Config implements IConfig
     public function setMetadataSet(array $set) : IConfig
     {
         $this->metadata_set = $set;
+        return $this;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getDefaultFilter() : ?string
+    {
+        return $this->default_filter;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function setDefaultFilter(?string $filter) : IConfig
+    {
+        $this->default_filter = $filter;
+        return $this;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getVisibleObjectTypes() : array
+    {
+        return $this->visible_obj_types;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function setVisibleObjectTypes(array $types) : IConfig
+    {
+        $this->visible_obj_types = $types;
         return $this;
     }
 }

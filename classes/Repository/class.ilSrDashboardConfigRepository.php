@@ -10,7 +10,7 @@ use srag\Plugins\SrDashboard\Config\Config;
  * @author       Thibeau Fuhrer <thibeau@sr.solutions>
  * @noinspection AutoloadingIssuesInspection
  */
-class ilSrConfigRepository implements IConfigRepository
+class ilSrDashboardConfigRepository implements IConfigRepository
 {
     /**
      * @var ilDBInterface
@@ -30,7 +30,12 @@ class ilSrConfigRepository implements IConfigRepository
      */
     public function get() : IConfig
     {
-        return new Config([]);
+        return new Config(
+            [],
+            [],
+            null,
+            null
+        );
     }
 
     /**
@@ -46,6 +51,11 @@ class ilSrConfigRepository implements IConfigRepository
      */
     public function reset(IConfig $config) : IConfig
     {
-        return new Config([]);
+        return new Config(
+            [],
+            [],
+            null,
+            null
+        );
     }
 }

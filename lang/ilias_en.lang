@@ -3,3 +3,6 @@ msg_config_success#:#Successfully updated configuration.
 config_input_title#:#Custom title
 config_input_metadata_set#:#Metadata sets
 config_input_metadata_set_info#:#These are considered for the dashboard-table.
+
+filter_all#:#All
+filter_others#:#Without Metadata

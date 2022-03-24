@@ -16,10 +16,7 @@
     "autoload": {
         "psr-4": {
             "srag\\Plugins\\SrDashboard\\": "src/"
-        },
-        "classmap": [
-            "classes/"
-        ]
+        }
     },
     "require": {
         "php": ">=7.2"

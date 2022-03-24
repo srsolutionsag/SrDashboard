@@ -18,6 +18,14 @@ class ilSrDashboardPlugin extends ilUserInterfaceHookPlugin implements ITranslat
     /**
      * @return string
      */
+    public function getId() : string
+    {
+        return 'srdashboard';
+    }
+
+    /**
+     * @return string
+     */
     public function getPluginName() : string
     {
         return 'SrDashboard';

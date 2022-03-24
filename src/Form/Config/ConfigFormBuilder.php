@@ -20,6 +20,8 @@ class ConfigFormBuilder extends AbstractFormBuilder
 {
     public const INPUT_METADATA_SET = 'config_input_metadata_set';
     public const INPUT_TITLE = 'config_input_title';
+    public const INPUT_DEFAULT_FILTER = 'config_input_default_filter';
+    public const INPUT_VISIBLE_TYPES = 'config_input_visible_obj_types';
 
     protected const INPUT_METADATA_SET_INFO = 'config_input_metadata_set_info';
 
@@ -77,6 +79,19 @@ class ConfigFormBuilder extends AbstractFormBuilder
         )->withValue(
             $this->config->getMetadataSet()
         )->withRequired(true);
+
+        $inputs[IConfig::CNF_VISIBLE_TYPES] = $this->fields->tag(
+            $this->translator->txt(self::INPUT_VISIBLE_TYPES),
+            [] // all values are user-generated
+        )->withValue(
+            $this->config->getVisibleObjectTypes()
+        );
+
+        $inputs[IConfig::CNF_DEFAULT_FILTER] = $this->fields->text(
+            $this->translator->txt(self::INPUT_DEFAULT_FILTER)
+        )->withValue(
+            $this->config->getDefaultFilter() ?? ''
+        );
 
         return $this->forms->standard(
             $this->form_action,

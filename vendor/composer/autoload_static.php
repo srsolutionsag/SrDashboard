@@ -20,20 +20,11 @@ class ComposerStaticInit9bf8b35ed651fa6abc3ab97c510723b2
         ),
     );
 
-    public static $classMap = array (
-        'ilSrConfigGUI' => __DIR__ . '/../..' . '/classes/Config/class.ilSrConfigGUI.php',
-        'ilSrConfigRepository' => __DIR__ . '/../..' . '/classes/Config/class.ilSrConfigRepository.php',
-        'ilSrDashboardConfigGUI' => __DIR__ . '/../..' . '/classes/class.ilSrDashboardConfigGUI.php',
-        'ilSrDashboardPlugin' => __DIR__ . '/../..' . '/classes/class.ilSrDashboardPlugin.php',
-        'ilSrDashboardUIHookGUI' => __DIR__ . '/../..' . '/classes/class.ilSrDashboardUIHookGUI.php',
-    );
-
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
             $loader->prefixLengthsPsr4 = ComposerStaticInit9bf8b35ed651fa6abc3ab97c510723b2::$prefixLengthsPsr4;
             $loader->prefixDirsPsr4 = ComposerStaticInit9bf8b35ed651fa6abc3ab97c510723b2::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit9bf8b35ed651fa6abc3ab97c510723b2::$classMap;
 
         }, null, ClassLoader::class);
     }

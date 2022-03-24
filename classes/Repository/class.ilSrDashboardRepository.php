@@ -2,53 +2,48 @@
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
+use srag\Plugins\SrDashboard\Metadata\IMetadataRepository;
 use srag\Plugins\SrDashboard\Config\IConfigRepository;
+use srag\Plugins\SrDashboard\IRepository;
 
 /**
  * @author       Thibeau Fuhrer <thibeau@sr.solutions>
  * @noinspection AutoloadingIssuesInspection
  */
-class ilSrDashboardRepository
+class ilSrDashboardRepository implements IRepository
 {
-    /**
-     * @var ilDBInterface
-     */
-    protected $database;
-
     /**
      * @var IConfigRepository
      */
     protected $config_repository;
 
     /**
+     * @var IMetadataRepository
+     */
+    protected $metadata_repository;
+
+    /**
      * @param ilDBInterface $database
      */
     public function __construct(ilDBInterface $database)
     {
-        $this->config_repository = new ilSrConfigRepository($database);
-        $this->database = $database;
+        $this->config_repository = new ilSrDashboardConfigRepository($database);
+        $this->metadata_repository = new ilSrDashboardMetadataRepository();
     }
 
     /**
-     * @return IConfigRepository
+     * @inheritDoc
      */
     public function config() : IConfigRepository
     {
         return $this->config_repository;
     }
 
-
     /**
-     * @return array<int, string[]>
+     * @inheritDoc
      */
-    public function getMetadataByTerm(string $term) : array
+    public function metadata() : IMetadataRepository
     {
-        return [
-            'sample' => [
-                'value' => 'val',
-                'display' => 'some nice text',
-                'searchBy' => 'keywords for nice text',
-            ]
-        ];
+        return $this->metadata_repository;
     }
 }

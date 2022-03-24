@@ -6,9 +6,4 @@ $vendorDir = dirname(dirname(__FILE__));
 $baseDir = dirname($vendorDir);
 
 return array(
-    'ilSrConfigGUI' => $baseDir . '/classes/Config/class.ilSrConfigGUI.php',
-    'ilSrConfigRepository' => $baseDir . '/classes/Config/class.ilSrConfigRepository.php',
-    'ilSrDashboardConfigGUI' => $baseDir . '/classes/class.ilSrDashboardConfigGUI.php',
-    'ilSrDashboardPlugin' => $baseDir . '/classes/class.ilSrDashboardPlugin.php',
-    'ilSrDashboardUIHookGUI' => $baseDir . '/classes/class.ilSrDashboardUIHookGUI.php',
 );
