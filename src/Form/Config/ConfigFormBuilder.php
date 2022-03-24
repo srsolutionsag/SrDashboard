@@ -18,9 +18,9 @@ use Closure;
  */
 class ConfigFormBuilder extends AbstractFormBuilder
 {
-    public const INPUT_METADATA_SET = 'config_input_metadata_set';
     public const INPUT_TITLE = 'config_input_title';
     public const INPUT_DEFAULT_FILTER = 'config_input_default_filter';
+    public const INPUT_METADATA_SET = 'config_input_metadata_set';
     public const INPUT_VISIBLE_TYPES = 'config_input_visible_obj_types';
 
     protected const INPUT_METADATA_SET_INFO = 'config_input_metadata_set_info';

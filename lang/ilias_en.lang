@@ -1,8 +1,16 @@
-msg_config_success#:#Successfully updated configuration.
+config_input_title#:#Dashboard title
+config_input_default_filter#:#Default filter
+config_input_metadata_set#:#Metadata
+config_input_metadata_set_info#:#Afther this metadata the objects will be categorised.
+config_input_visible_obj_types#:#Visible object-types
 
-config_input_title#:#Custom title
-config_input_metadata_set#:#Metadata sets
-config_input_metadata_set_info#:#These are considered for the dashboard-table.
+msg_config_success#:#Configuration(s) successfully updated.
 
-filter_all#:#All
-filter_others#:#Without Metadata
+filter_input_title#:#Title
+filter_input_status#:#Status
+
+status_online#:#Online
+status_offline#:#Offline
+
+all#:#All
+undefined#:#Uncategorised

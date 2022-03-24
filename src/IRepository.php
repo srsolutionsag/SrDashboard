@@ -21,4 +21,9 @@ interface IRepository
      * @return IMetadataRepository
      */
     public function metadata() : IMetadataRepository;
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public function getJoinedObjects() : array;
 }

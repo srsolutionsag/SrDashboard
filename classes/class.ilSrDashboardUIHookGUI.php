@@ -8,8 +8,8 @@
  */
 class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
 {
-    protected const COMP_DASHBOARD = 'Services/Dashboard';
-    protected const MAIN_CONTENT = 'center_column';
+    protected const MAIN_COMP = 'Services/Dashboard';
+    protected const MAIN_PART = 'center_column';
 
     /**
      * @param string $a_comp
@@ -19,26 +19,48 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
      */
     public function getHTML($a_comp, $a_part, $a_par = []) : array
     {
-        if (self::COMP_DASHBOARD === $a_comp && self::MAIN_CONTENT === $a_part) {
-            global $DIC;
+        global $DIC;
 
-            $repository = new ilSrDashboardRepository($DIC->database());
-
-            return $this->replace(
-                (new ilSrDashboardListGUI(
-                    ilSrDashboardPlugin::getInstance(),
-                    $repository->metadata(),
-                    $repository->config()->get(),
-                    $DIC->http()->request(),
-                    $DIC->ui()->factory(),
-                    $DIC->ui()->renderer(),
-                    new ilPDSelectedItemsBlockMembershipsProvider($DIC->user()),
-                    $DIC->ctrl()
-                ))->render()
-            );
+        if (self::MAIN_COMP !== $a_comp || self::MAIN_PART !== $a_part) {
+            return [];
         }
 
-        return [];
+        $repository = new ilSrDashboardRepository(
+            new ilPDSelectedItemsBlockMembershipsProvider($DIC->user()),
+            $DIC->database()
+        );
+
+        $translator = ilSrDashboardPlugin::getInstance();
+        $config = $repository->config()->get();
+
+        $filter = new ilSrDashboardFilter(
+            new ilUIService($DIC->http()->request(), $DIC->ui()),
+            $DIC->ui()->factory()->input()->field(),
+            $DIC->ctrl(),
+            $translator
+        );
+
+        $mode = new ilSrDashboardMode(
+            $DIC->http()->request(),
+            $repository->metadata(),
+            $DIC->ui()->factory()->viewControl(),
+            $DIC->ctrl(),
+            $translator,
+            $config
+        );
+
+        $panel = new ilSrDashboardPanel(
+            $filter,
+            $mode,
+            $DIC->ui()->factory()->panel(),
+            $translator,
+            $config,
+            $repository->getJoinedObjects()
+        );
+
+        return $this->replace(
+            $DIC->ui()->renderer()->render($panel->getPanel())
+        );
     }
 
     /**

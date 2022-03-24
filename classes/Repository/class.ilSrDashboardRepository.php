@@ -23,12 +23,21 @@ class ilSrDashboardRepository implements IRepository
     protected $metadata_repository;
 
     /**
-     * @param ilDBInterface $database
+     * @var ilPDSelectedItemsBlockMembershipsProvider
      */
-    public function __construct(ilDBInterface $database)
-    {
+    protected $provider;
+
+    /**
+     * @param ilPDSelectedItemsBlockMembershipsProvider $provider
+     * @param ilDBInterface                             $database
+     */
+    public function __construct(
+        ilPDSelectedItemsBlockMembershipsProvider $provider,
+        ilDBInterface $database
+    ) {
         $this->config_repository = new ilSrDashboardConfigRepository($database);
         $this->metadata_repository = new ilSrDashboardMetadataRepository();
+        $this->provider = $provider;
     }
 
     /**
@@ -45,5 +54,15 @@ class ilSrDashboardRepository implements IRepository
     public function metadata() : IMetadataRepository
     {
         return $this->metadata_repository;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getJoinedObjects() : array
+    {
+        return $this->provider->getItems(
+            $this->config()->get()->getVisibleObjectTypes()
+        );
     }
 }
