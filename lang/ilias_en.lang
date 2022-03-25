@@ -5,6 +5,7 @@ config_input_metadata_set_info#:#Afther this metadata the objects will be catego
 config_input_visible_obj_types#:#Visible object-types
 
 msg_config_success#:#Configuration(s) successfully updated.
+msg_empty_value#:#You must submit a value.
 
 filter_input_title#:#Title
 filter_input_status#:#Status

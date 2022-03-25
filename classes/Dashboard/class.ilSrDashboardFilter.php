@@ -87,6 +87,9 @@ class ilSrDashboardFilter implements IDashboardFilter
 
         return array_filter($objects, static function (array $object) use ($data) {
             $keep = true;
+
+            // check if the given term is contained within the object title.
+            // note that this method only recognizes EXACT matches.
             if (!empty($data[self::FILTER_INPUT_TITLE])) {
                 $title = preg_split('/\s/', $object['title']);
                 if (false !== $title) {
@@ -94,10 +97,13 @@ class ilSrDashboardFilter implements IDashboardFilter
                 }
             }
 
-            // @todo: not quite working yet ...
+            // check if the object status is equal to the one submitted.
             if (!empty($data[self::FILTER_INPUT_STATUS])) {
                 $is_online = (!ilObject::lookupOfflineStatus($object['obj_id']));
-                $keep = ($keep && $is_online === $data[self::FILTER_INPUT_STATUS]);
+                $keep = (self::STATUS_ONLINE === $data[self::FILTER_INPUT_STATUS]) ?
+                    ($keep && $is_online) :
+                    ($keep && !$is_online)
+                ;
             }
 
             return $keep;
@@ -117,8 +123,8 @@ class ilSrDashboardFilter implements IDashboardFilter
             self::FILTER_INPUT_STATUS => $this->field_factory->select(
                 $this->translator->txt(self::FILTER_INPUT_STATUS),
                 [
-                    'true' => $this->translator->txt(self::STATUS_ONLINE),
-                    'fasle' => $this->translator->txt(self::STATUS_OFFLINE),
+                    self::STATUS_ONLINE => $this->translator->txt(self::STATUS_ONLINE),
+                    self::STATUS_OFFLINE => $this->translator->txt(self::STATUS_OFFLINE),
                 ]
             ),
         ];

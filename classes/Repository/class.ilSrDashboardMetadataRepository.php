@@ -29,13 +29,22 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
         $obj_id = ilObject::_lookupObjectId($ref_id);
         $metadata = [];
 
+        $adt_factory = ilADTFactory::getInstance();
         foreach ($this->getRecords($ref_id, $obj_type) as $record) {
             foreach ($this->getRecordDefinitions((int) $record->getRecordId(), $obj_id) as $definition) {
+                try {
+                    $bridge = $adt_factory->getPresentationBridgeForInstance(
+                        $definition->getADT()
+                    );
+                } catch (Exception $e) {
+                    continue;
+                }
+
                 $metadata[] = new MetadataValue(
                     // I don't really know if we are supposed to use this,
                     // but other than this there is not a unique "getValue"
                     // method over all definitions.
-                    $definition->getValueForXML($definition->getADT())
+                    $bridge->getHTML()
                 );
             }
         }

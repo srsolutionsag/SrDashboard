@@ -38,17 +38,12 @@ if ($ilDB->tableExists($table_name)) {
     ]);
 
     $ilDB->insert($table_name, [
-        'identifier'    => ['text', 'metadata_set'],
+        'identifier'    => ['text', 'default_filter'],
         'configuration' => ['text', ''],
     ]);
 
     $ilDB->insert($table_name, [
         'identifier'    => ['text', 'visible_obj_types'],
-        'configuration' => ['text', ''],
-    ]);
-
-    $ilDB->insert($table_name, [
-        'identifier'    => ['text', 'default_filter'],
         'configuration' => ['text', ''],
     ]);
 }

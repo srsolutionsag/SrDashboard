@@ -74,15 +74,9 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
         $this->ui = $DIC->ui();
 
         $this->translator = ilSrDashboardPlugin::getInstance();
-        $this->repository = new ilSrDashboardRepository($DIC->database());
-        $this->form_builder = new ConfigFormBuilder(
-            $this->translator,
-            $DIC->ui()->factory()->input()->container()->form(),
-            $DIC->ui()->factory()->input()->field(),
-            $DIC->refinery(),
-            $this->repository->config()->get(),
-            $this->getFormAction(),
-            $this->getAjaxSource()
+        $this->repository = new ilSrDashboardRepository(
+            new ilPDSelectedItemsBlockMembershipsProvider($DIC->user()),
+            $DIC->database()
         );
     }
 
@@ -91,6 +85,8 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
      */
     public function performCommand($cmd) : void
     {
+        $this->initFormBuilder();
+
         switch ($cmd) {
             case self::CMD_SEARCH:
             case self::CMD_INDEX:
@@ -106,7 +102,7 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
     /**
      * Displays the configuration form on the current page.
      */
-    protected function index() : void
+    protected function configure() : void
     {
         $this->ui->mainTemplate()->setContent(
             $this->ui->renderer()->render(
@@ -122,7 +118,7 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
     protected function save() : void
     {
         $processor = new ConfigFormProcessor(
-            $this->repository,
+            $this->repository->config(),
             $this->request,
             $this->form_builder->getForm()
         );
@@ -173,6 +169,24 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
     }
 
     /**
+     * This is trash, but it cannot be done in the constructor because
+     * the query parameters are not set until executeCommand().
+     */
+    protected function initFormBuilder() : void
+    {
+        global $DIC;
+        $this->form_builder = new ConfigFormBuilder(
+            $this->translator,
+            $DIC->ui()->factory()->input()->container()->form(),
+            $DIC->ui()->factory()->input()->field(),
+            $DIC->refinery(),
+            $this->repository->config()->get(),
+            $this->getFormAction(),
+            $this->getAjaxSource()
+        );
+    }
+
+    /**
      * @return string
      */
     protected function getAjaxSource() : string
@@ -190,7 +204,7 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
      */
     protected function getFormAction() : string
     {
-        return $this->ctrl->getLinkTargetByClass(
+        return $this->ctrl->getFormActionByClass(
             self::class,
             self::CMD_SAVE
         );

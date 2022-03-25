@@ -5,6 +5,7 @@ config_input_metadata_set_info#:#Nach diesen Metadaten werden die Objekte katego
 config_input_visible_obj_types#:#Sichtbare Objekttypen
 
 msg_config_success#:#Konfiguration(en) wurden erfolgreich gespeichert.
+msg_empty_value#:#Du musst einen Wert eingeben.
 
 filter_input_title#:#Titel
 filter_input_status#:#Status

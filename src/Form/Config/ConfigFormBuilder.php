@@ -12,6 +12,7 @@ use ILIAS\UI\Component\Input\Container\Form\Factory as FormFactory;
 use ILIAS\UI\Component\Input\Container\Form\Form as UIForm;
 use ILIAS\UI\Component\Input\Field\Factory as FieldFactory;
 use Closure;
+use ILIAS\Refinery\Constraint;
 
 /**
  * @author Thibeau Fuhrer <thibeau@sr.solutions>
@@ -24,6 +25,7 @@ class ConfigFormBuilder extends AbstractFormBuilder
     public const INPUT_VISIBLE_TYPES = 'config_input_visible_obj_types';
 
     protected const INPUT_METADATA_SET_INFO = 'config_input_metadata_set_info';
+    protected const MSG_EMPTY_VALUE = 'msg_empty_value';
 
     /**
      * @var string
@@ -76,6 +78,8 @@ class ConfigFormBuilder extends AbstractFormBuilder
             $this->translator->txt(self::INPUT_METADATA_SET_INFO)
         )->withAdditionalOnLoadCode(
             $this->getAjaxMetadataClosure()
+        )->withAdditionalTransformation(
+            $this->getNotEmptyValidationConstraint()
         )->withValue(
             $this->config->getMetadataSet()
         )->withRequired(true);
@@ -100,9 +104,28 @@ class ConfigFormBuilder extends AbstractFormBuilder
     }
 
     /**
+     * Returns a constraint that ensures a submitted value is not empty.
+     * This is primarily done because the withRequired() on tag inputs
+     * doesn't quite work yet.
+     *
+     * @return Constraint
+     */
+    protected function getNotEmptyValidationConstraint() : Constraint
+    {
+        return $this->refinery->custom()->constraint(
+            static function ($data) : bool {
+                return !empty($data);
+            },
+            $this->translator->txt(self::MSG_EMPTY_VALUE)
+        );
+    }
+
+    /**
      * Extends a tag-input instance to load tags or options from the ajax
      * source of this class. The ajax source must return array[], whereas
      * the sub-arrays have the keys 'value', 'display', and 'searchBy'.
+     *
+     * @return Closure
      */
     protected function getAjaxMetadataClosure() : Closure
     {

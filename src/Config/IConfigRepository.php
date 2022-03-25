@@ -16,9 +16,9 @@ interface IConfigRepository
 
     /**
      * @param IConfig $config
-     * @return bool
+     * @return IConfig
      */
-    public function store(IConfig $config) : bool;
+    public function store(IConfig $config) : IConfig;
 
     /**
      * @param IConfig $config
