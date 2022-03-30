@@ -2,7 +2,7 @@
 
 $id                 = "srdashboard";
 $version            = "1.0.0";
-$ilias_min_version  = "6.000";
+$ilias_min_version  = "7.000";
 $ilias_max_version  = "7.999";
 
 $responsible        = "sr solutions ag";

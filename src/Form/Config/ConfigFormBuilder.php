@@ -81,7 +81,7 @@ class ConfigFormBuilder extends AbstractFormBuilder
         )->withAdditionalTransformation(
             $this->getNotEmptyValidationConstraint()
         )->withValue(
-            $this->config->getMetadataSet()
+            array_map('strval', $this->config->getMetadataSet())
         )->withRequired(true);
 
         $inputs[IConfig::CNF_VISIBLE_TYPES] = $this->fields->multiSelect(

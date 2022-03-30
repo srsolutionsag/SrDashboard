@@ -18,11 +18,18 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
     protected $config;
 
     /**
-     * @param IConfig $config
+     * @var ilDBInterface
      */
-    public function __construct(IConfig $config)
+    protected $database;
+
+    /**
+     * @param IConfig       $config
+     * @param ilDBInterface $database
+     */
+    public function __construct(IConfig $config, ilDBInterface $database)
     {
         $this->config = $config;
+        $this->database = $database;
     }
 
     /**
@@ -31,10 +38,11 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
     public function getRecordsByTerm(string $term) : array
     {
         $query = "
-            SELECT record_id as value, title as display, title as searchBy FROM adv_md_record 
-                WHERE title like %s
-                AND parent_obj IS NULL 
-                AND active = 1 
+            SELECT DISTINCT(vals.field_id) as value, field.title as display, field.title as searchBy 
+                FROM adv_md_values_ltext AS vals
+                LEFT JOIN adv_md_field_int AS field ON field.field_id = vals.field_id
+                WHERE field.title like %s
+                AND vals.disabled = 0 
             ;
         ";
 
@@ -100,22 +108,6 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
         }
 
         return $value_wrappers;
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function getRecordIdsByObject(int $ref_id, string $type) : array
-    {
-        $md_record_ids = [];
-
-        /** @var $md_records ilAdvancedMDRecord[] */
-        $md_records = ilAdvancedMDRecord::_getSelectedRecordsByObject($type, $ref_id);
-        foreach ($md_records as $md_record) {
-            $md_record_ids[] = (int) $md_record->getRecordId();
-        }
-
-        return $md_record_ids;
     }
 
     /**

@@ -32,6 +32,7 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
 
         $translator = ilSrDashboardPlugin::getInstance();
         $config = $repository->config()->get();
+        $objects = $repository->getJoinedObjects();
 
         $filter = new ilSrDashboardFilter(
             new ilUIService($DIC->http()->request(), $DIC->ui()),
@@ -47,7 +48,7 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
             $DIC->ctrl(),
             $translator,
             $config,
-            $repository->metadata()->getPossibleFieldValues($repository->getJoinedObjects())
+            $repository->metadata()->getPossibleFieldValues($objects)
         );
 
         $panel = new ilSrDashboardPanel(
@@ -56,7 +57,7 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
             $DIC->ui()->factory()->panel(),
             $translator,
             $config,
-            $repository->getJoinedObjects()
+            $objects
         );
 
         return $this->replace(

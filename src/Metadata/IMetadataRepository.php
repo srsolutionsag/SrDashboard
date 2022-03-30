@@ -28,11 +28,4 @@ interface IMetadataRepository
      * @return MetadataValueWrapper[]
      */
     public function getFieldValuesByObject(int $obj_id) : array;
-
-    /**
-     * @param int    $ref_id
-     * @param string $type
-     * @return int[]
-     */
-    public function getRecordIdsByObject(int $ref_id, string $type) : array;
 }
