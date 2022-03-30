@@ -15,7 +15,7 @@ class Config implements IConfig
     protected $title;
 
     /**
-     * @var array
+     * @var int[]
      */
     protected $metadata_set;
 
@@ -30,7 +30,7 @@ class Config implements IConfig
     protected $visible_obj_types;
 
     /**
-     * @param array       $metadata_set
+     * @param int[]       $metadata_set
      * @param string[]    $visible_obj_types
      * @param string|null $default_filter
      * @param string|null $title

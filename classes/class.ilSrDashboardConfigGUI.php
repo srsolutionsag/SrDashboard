@@ -158,14 +158,13 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
             $this->http
                 ->response()
                 ->withBody(Streams::ofString(json_encode(
-                    $this->repository->metadata()->getMetadataByTerm($term)
+                    $this->repository->metadata()->getRecordsByTerm($term)
                 )))
                 ->withHeader('Content-Type', 'application/json; charset=utf-8')
         );
 
         $this->http->sendResponse();
         $this->http->close();
-
     }
 
     /**

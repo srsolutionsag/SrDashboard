@@ -46,7 +46,8 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
             $DIC->ui()->factory()->viewControl(),
             $DIC->ctrl(),
             $translator,
-            $config
+            $config,
+            $repository->metadata()->getPossibleFieldValues($repository->getJoinedObjects())
         );
 
         $panel = new ilSrDashboardPanel(

@@ -84,9 +84,9 @@ class ConfigFormBuilder extends AbstractFormBuilder
             $this->config->getMetadataSet()
         )->withRequired(true);
 
-        $inputs[IConfig::CNF_VISIBLE_TYPES] = $this->fields->tag(
+        $inputs[IConfig::CNF_VISIBLE_TYPES] = $this->fields->multiSelect(
             $this->translator->txt(self::INPUT_VISIBLE_TYPES),
-            [] // all values are user-generated
+            $this->getObjectTypeOptions()
         )->withValue(
             $this->config->getVisibleObjectTypes()
         );
@@ -121,6 +121,18 @@ class ConfigFormBuilder extends AbstractFormBuilder
     }
 
     /**
+     * @return string[]
+     */
+    protected function getObjectTypeOptions() : array
+    {
+        return [
+            'crs' => $this->translator->txt('crs'),
+            'grp' => $this->translator->txt('grp'),
+            'frm' => $this->translator->txt('frm'),
+        ];
+    }
+
+    /**
      * Extends a tag-input instance to load tags or options from the ajax
      * source of this class. The ajax source must return array[], whereas
      * the sub-arrays have the keys 'value', 'display', and 'searchBy'.
@@ -132,11 +144,12 @@ class ConfigFormBuilder extends AbstractFormBuilder
         // ILIAS 6 does not yet use the tagify library and without
         // it the ajax source cannot be implemented.
         if (version_compare(ILIAS_VERSION_NUMERIC, '7.0', '<')) {
-            return static function ($id) {
+            return static function ($id) : string {
+                return '';
             };
         }
 
-        return function ($id) {
+        return function ($id) : string {
             return "
                 var {$id}_requests = [];
                 let searchMetadata = async function (event) {

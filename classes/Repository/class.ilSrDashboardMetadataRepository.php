@@ -3,8 +3,8 @@
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
 use srag\Plugins\SrDashboard\Metadata\IMetadataRepository;
-use srag\Plugins\SrDashboard\Metadata\IMetadataValue;
-use srag\Plugins\SrDashboard\Metadata\MetadataValue;
+use srag\Plugins\SrDashboard\Metadata\MetadataValueWrapper;
+use srag\Plugins\SrDashboard\Config\IConfig;
 
 /**
  * @author       Thibeau Fuhrer <thibeau@sr.solutions>
@@ -13,43 +13,53 @@ use srag\Plugins\SrDashboard\Metadata\MetadataValue;
 class ilSrDashboardMetadataRepository implements IMetadataRepository
 {
     /**
-     * @var array<int, IMetadataValue[]>
+     * @var IConfig
      */
-    protected static $cache = [];
+    protected $config;
 
     /**
-     * @inheritDoc
+     * @param IConfig $config
      */
-    public function getMetadataByObject(int $ref_id, string $obj_type) : array
+    public function __construct(IConfig $config)
     {
-        if (isset(self::$cache[$ref_id])) {
-            return self::$cache[$ref_id];
-        }
+        $this->config = $config;
+    }
 
-        $obj_id = ilObject::_lookupObjectId($ref_id);
+    /**
+     * @inheritdoc
+     */
+    public function getRecordsByTerm(string $term) : array
+    {
+        $query = "
+            SELECT record_id as value, title as display, title as searchBy FROM adv_md_record 
+                WHERE title like %s
+                AND parent_obj IS NULL 
+                AND active = 1 
+            ;
+        ";
+
+        return $this->database->fetchAll(
+            $this->database->queryF(
+                $query,
+                ['text'],
+                [
+                    '%' . htmlspecialchars($term) . '%',
+                ]
+            )
+        );
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getPossibleFieldValues(array $objects) : array
+    {
         $metadata = [];
-
-        $adt_factory = ilADTFactory::getInstance();
-        foreach ($this->getRecords($ref_id, $obj_type) as $record) {
-            foreach ($this->getRecordDefinitions((int) $record->getRecordId(), $obj_id) as $definition) {
-                try {
-                    $bridge = $adt_factory->getPresentationBridgeForInstance(
-                        $definition->getADT()
-                    );
-                } catch (Exception $e) {
-                    continue;
-                }
-
-                $metadata[] = new MetadataValue(
-                    // I don't really know if we are supposed to use this,
-                    // but other than this there is not a unique "getValue"
-                    // method over all definitions.
-                    $bridge->getHTML()
-                );
+        foreach ($objects as $object) {
+            foreach ($this->getFieldValuesByObject((int) $object['obj_id']) as $value) {
+                $metadata[] = $value;
             }
         }
-
-        self::$cache[$ref_id] = $metadata;
 
         return $metadata;
     }
@@ -57,29 +67,69 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
     /**
      * @inheritDoc
      */
-    public function getMetadataByTerm(string $term) : array
+    public function getFieldValuesByObject(int $obj_id) : array
     {
-        return [];
+        $metadata_set = $this->config->getMetadataSet();
+        $value_wrappers = [];
+
+        /** @var $md_values ilAdvancedMDValues[] */
+        $md_values = ilAdvancedMDValues::getInstancesForObjectId($obj_id);
+        foreach ($md_values as $md_value) {
+            // getInstancesForObjectId() doesn't READ the records from the
+            // database (why I cannot tell, it's ridiculous).
+            $md_value->read();
+
+            /** @var $md_definitions ilAdvancedMDFieldDefinition[] */
+            $md_definitions = $md_value->getDefinitions();
+            foreach ($md_definitions as $md_definition) {
+                $md_record_id = (int) $md_definition->getRecordId();
+                if (!in_array($md_record_id, $metadata_set, true)) {
+                    continue;
+                }
+
+                $md_adt = $md_definition->getADT();
+                $value = $this->getAdtValue($md_adt);
+                if (null !== $value) {
+                    $value_wrappers[] = new MetadataValueWrapper(
+                        $md_record_id,
+                        $md_definition->getFieldId(),
+                        $value
+                    );
+                }
+            }
+        }
+
+        return $value_wrappers;
     }
 
     /**
-     * @param int $record_id
-     * @param int $obj_id
-     * @return ilAdvancedMDFieldDefinition[]
+     * @inheritDoc
      */
-    protected function getRecordDefinitions(int $record_id, int $obj_id) : array
+    public function getRecordIdsByObject(int $ref_id, string $type) : array
     {
-        $record_values = new ilAdvancedMDValues($record_id, $obj_id);
-        $record_values->read();
+        $md_record_ids = [];
 
-        return $record_values->getDefinitions();
+        /** @var $md_records ilAdvancedMDRecord[] */
+        $md_records = ilAdvancedMDRecord::_getSelectedRecordsByObject($type, $ref_id);
+        foreach ($md_records as $md_record) {
+            $md_record_ids[] = (int) $md_record->getRecordId();
+        }
+
+        return $md_record_ids;
     }
 
     /**
-     * @return ilAdvancedMDRecord[]
+     * @param ilADT $field
+     * @return mixed
      */
-    protected function getRecords(int $ref_id, string $obj_type) : array
+    protected function getAdtValue(ilADT $field)
     {
-        return ilAdvancedMDRecord::_getSelectedRecordsByObject($obj_type, $ref_id);
+        switch (true) {
+            case ($field instanceof ilADTText):
+                return $field->getText();
+
+            default:
+                return null;
+        }
     }
 }

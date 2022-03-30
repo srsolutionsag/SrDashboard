@@ -49,7 +49,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
 
                 case IConfig::CNF_METADATA_SET:
                     $config->setMetadataSet(
-                        $this->stringToArray($entry['configuration'])
+                        $this->stringToArray($entry['configuration'], true)
                     );
                     break;
 
@@ -118,15 +118,22 @@ class ilSrDashboardConfigRepository implements IConfigRepository
 
     /**
      * @param string $string
+     * @param bool   $is_int
      * @return array
      */
-    protected function stringToArray(string $string) : array
+    protected function stringToArray(string $string, bool $is_int = false) : array
     {
         if (empty($string)) {
             return [];
         }
 
-        return explode(',', $string);
+        $array = explode(',', $string);
+
+        if ($is_int) {
+            return array_map('intval', $array);
+        }
+
+        return $array;
     }
 
     /**

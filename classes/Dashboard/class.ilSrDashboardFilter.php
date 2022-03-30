@@ -91,10 +91,7 @@ class ilSrDashboardFilter implements IDashboardFilter
             // check if the given term is contained within the object title.
             // note that this method only recognizes EXACT matches.
             if (!empty($data[self::FILTER_INPUT_TITLE])) {
-                $title = preg_split('/\s/', $object['title']);
-                if (false !== $title) {
-                    $keep = in_array($data[self::FILTER_INPUT_TITLE], $title, true);
-                }
+                $keep = (false !== strpos($object['title'], $data[self::FILTER_INPUT_TITLE]));
             }
 
             // check if the object status is equal to the one submitted.

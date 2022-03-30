@@ -41,12 +41,12 @@ interface IConfig
     public function setTitle(?string $title) : IConfig;
 
     /**
-     * @return array
+     * @return int[]
      */
     public function getMetadataSet() : array;
 
     /**
-     * @param array $set
+     * @param int[] $set
      * @return IConfig
      */
     public function setMetadataSet(array $set) : IConfig;

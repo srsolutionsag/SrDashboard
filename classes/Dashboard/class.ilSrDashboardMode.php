@@ -2,13 +2,14 @@
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
+use srag\Plugins\SrDashboard\Metadata\IMetadataRepository;
 use srag\Plugins\SrDashboard\Dashboard\IDashboardMode;
 use srag\Plugins\SrDashboard\Config\IConfig;
+use srag\Plugins\SrDashboard\ITranslator;
 use Psr\Http\Message\ServerRequestInterface;
 use ILIAS\UI\Component\ViewControl\Factory as ViewControlFactory;
 use ILIAS\UI\Component\ViewControl\Mode;
-use srag\Plugins\SrDashboard\ITranslator;
-use srag\Plugins\SrDashboard\Metadata\IMetadataRepository;
+use srag\Plugins\SrDashboard\Metadata\MetadataValueWrapper;
 
 /**
  * @author       Thibeau Fuhrer <thibeau@sr.solutions>
@@ -53,6 +54,11 @@ class ilSrDashboardMode implements IDashboardMode
     protected $ctrl;
 
     /**
+     * @var MetadataValueWrapper[]
+     */
+    protected $field_values;
+
+    /**
      * @var string[]
      */
     protected $modes;
@@ -64,6 +70,7 @@ class ilSrDashboardMode implements IDashboardMode
      * @param ilCtrl                 $ctrl
      * @param ITranslator            $translator
      * @param IConfig                $config
+     * @param MetadataValueWrapper[] $adv_field_values
      */
     public function __construct(
         ServerRequestInterface $request,
@@ -71,7 +78,8 @@ class ilSrDashboardMode implements IDashboardMode
         ViewControlFactory $view_control_factory,
         ilCtrl $ctrl,
         ITranslator $translator,
-        IConfig $config
+        IConfig $config,
+        array $adv_field_values
     ) {
         $this->request = $request;
         $this->repository = $repository;
@@ -79,6 +87,7 @@ class ilSrDashboardMode implements IDashboardMode
         $this->translator = $translator;
         $this->config = $config;
         $this->ctrl = $ctrl;
+        $this->field_values = $adv_field_values;
 
         // the parameter must be saved in case other commands
         // are executed on the dashboard. Otherwise, the filters
@@ -121,32 +130,28 @@ class ilSrDashboardMode implements IDashboardMode
             return $objects;
         }
 
-        $filtered_objects = [];
-        $undefined_objects = [];
+        $undefined = [];
+        $results = [];
         foreach ($objects as $object_data) {
-            $metadata_values = $this->repository->getMetadataByObject(
-                (int) $object_data['ref_id'],
-                $object_data['type']
-            );
-
-            if (empty($metadata_values)) {
-                $undefined_objects[] = $object_data;
+            $metadata = $this->repository->getFieldValuesByObject((int) $object_data['obj_id']);
+            if (empty($metadata)) {
+                $undefined[] = $object_data;
                 continue;
             }
 
-            foreach ($metadata_values as $metadata) {
-                if ($active_mode === $metadata->getValue()) {
-                    $filtered_objects[] = $object_data;
+            foreach ($metadata as $value) {
+                if ((string) $value->getValue() === $active_mode) {
+                    $results[] = $object_data;
                     continue 2;
                 }
             }
         }
 
         if (self::MODE_UNDEFINED === $active_mode) {
-            return $undefined_objects;
+            return $undefined;
         }
 
-        return $filtered_objects;
+        return $results;
     }
 
     /**
@@ -155,11 +160,16 @@ class ilSrDashboardMode implements IDashboardMode
     protected function getModes() : array
     {
         $modes[$this->translator->txt(self::MODE_ALL)] = $this->getModeTarget(self::MODE_ALL);
-        $modes[$this->translator->txt(self::MODE_UNDEFINED)] = $this->getModeTarget(self::MODE_UNDEFINED);
 
-        foreach ($this->config->getMetadataSet() as $metadata) {
-            $modes[$metadata] = $this->getModeTarget($metadata);
+        foreach ($this->field_values as $field_value) {
+            $value = $field_value->getValue();
+            // NOTE that duplicate field-names will simply be overwritten.
+            // if you want this improved, take a look at:
+            // https://git.sr.solutions/ILIAS/Plugins/Custom/SrLifeCycleManager/-/blob/master/classes/Routine/class.ilSrRoutineList.php#L131
+            $modes[$value] = $this->getModeTarget((string) $value);
         }
+
+        $modes[$this->translator->txt(self::MODE_UNDEFINED)] = $this->getModeTarget(self::MODE_UNDEFINED);
 
         return $modes;
     }
@@ -173,7 +183,7 @@ class ilSrDashboardMode implements IDashboardMode
         $this->ctrl->setParameterByClass(
             ilDashboardGUI::class,
             self::QUERY_PARAM_SHOW_BY,
-            $filter
+            htmlspecialchars($filter)
         );
 
         return $this->ctrl->getLinkTargetByClass(

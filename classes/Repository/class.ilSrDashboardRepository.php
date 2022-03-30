@@ -35,9 +35,9 @@ class ilSrDashboardRepository implements IRepository
         ilPDSelectedItemsBlockMembershipsProvider $provider,
         ilDBInterface $database
     ) {
-        $this->config_repository = new ilSrDashboardConfigRepository($database);
-        $this->metadata_repository = new ilSrDashboardMetadataRepository();
         $this->provider = $provider;
+        $this->config_repository = new ilSrDashboardConfigRepository($database);
+        $this->metadata_repository = new ilSrDashboardMetadataRepository($this->config()->get());
     }
 
     /**
@@ -61,8 +61,27 @@ class ilSrDashboardRepository implements IRepository
      */
     public function getJoinedObjects() : array
     {
-        return $this->provider->getItems(
-            $this->config()->get()->getVisibleObjectTypes()
+        $config = $this->config()->get();
+        $metadata_set = $config->getMetadataSet();
+        $joined_objects = $this->provider->getItems(
+            $config->getVisibleObjectTypes()
         );
+
+        $objects = [];
+        foreach ($joined_objects as $object_data) {
+            $md_record_ids = $this->metadata()->getRecordIdsByObject(
+                (int) $object_data['ref_id'],
+                $object_data['type']
+            );
+
+            foreach ($md_record_ids as $record_id) {
+                if (in_array($record_id, $metadata_set, true)) {
+                    $objects[] = $object_data;
+                    continue 2;
+                }
+            }
+        }
+
+        return $objects;
     }
 }
