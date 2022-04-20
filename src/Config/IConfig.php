@@ -1,0 +1,75 @@
+<?php declare(strict_types=1);
+
+/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+
+namespace srag\Plugins\SrDashboard\Config;
+
+/**
+ * @author Thibeau Fuhrer <thibeau@sr.solutions>
+ */
+interface IConfig
+{
+    /**
+     * @var string config identifier for custom dashboard titles.
+     */
+    public const CNF_TITLE = 'title';
+
+    /**
+     * @var string config identifier for metadata considered by the filters.
+     */
+    public const CNF_METADATA_SET = 'metadata_set';
+
+    /**
+     * @var string config identifier for visible object types considered by the dashboard.
+     */
+    public const CNF_VISIBLE_TYPES = 'visible_obj_types';
+
+    /**
+     * @var string config identifier the default filter that is active on the dashboard.
+     */
+    public const CNF_DEFAULT_FILTER = 'default_filter';
+
+    /**
+     * @return string|null
+     */
+    public function getTitle() : ?string;
+
+    /**
+     * @param string|null $title
+     * @return IConfig
+     */
+    public function setTitle(?string $title) : IConfig;
+
+    /**
+     * @return int[]
+     */
+    public function getMetadataSet() : array;
+
+    /**
+     * @param int[] $set
+     * @return IConfig
+     */
+    public function setMetadataSet(array $set) : IConfig;
+
+    /**
+     * @return string|null
+     */
+    public function getDefaultFilter() : ?string;
+
+    /**
+     * @param string|null $filter
+     * @return IConfig
+     */
+    public function setDefaultFilter(?string $filter) : IConfig;
+
+    /**
+     * @return array
+     */
+    public function getVisibleObjectTypes() : array;
+
+    /**
+     * @param array $types
+     * @return IConfig
+     */
+    public function setVisibleObjectTypes(array $types) : IConfig;
+}
