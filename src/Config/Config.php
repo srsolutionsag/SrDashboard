@@ -28,7 +28,11 @@ class Config implements IConfig
      * @var string[]
      */
     protected $visible_obj_types;
-
+    /**
+     * @var string|null
+     */
+    protected $uncategorised_label;
+    
     /**
      * @param int[]       $metadata_set
      * @param string[]    $visible_obj_types
@@ -39,12 +43,14 @@ class Config implements IConfig
         array $metadata_set,
         array $visible_obj_types = [],
         string $default_filter = null,
-        string $title = null
+        string $title = null,
+        string $uncategorised_label = null
     ) {
         $this->title = $title;
         $this->metadata_set = $metadata_set;
         $this->default_filter = $default_filter;
         $this->visible_obj_types = $visible_obj_types;
+        $this->uncategorised_label = $uncategorised_label;
     }
 
     /**
@@ -114,4 +120,16 @@ class Config implements IConfig
         $this->visible_obj_types = $types;
         return $this;
     }
+    
+    public function getUncategorisedLabel() : ?string
+    {
+        return $this->uncategorised_label;
+    }
+    
+    public function setUncategorisedLabel(?string $label) : IConfig
+    {
+        $this->uncategorised_label = $label;
+        return $this;
+    }
+    
 }

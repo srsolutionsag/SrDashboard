@@ -28,6 +28,11 @@ interface IConfig
      * @var string config identifier the default filter that is active on the dashboard.
      */
     public const CNF_DEFAULT_FILTER = 'default_filter';
+    
+    /**
+     * @var string config identifier for the label of uncategorsied category.
+     */
+    public const CNF_UNCATEGORISED_LABEL = 'uncategorised_label';
 
     /**
      * @return string|null
@@ -72,4 +77,8 @@ interface IConfig
      * @return IConfig
      */
     public function setVisibleObjectTypes(array $types) : IConfig;
+    
+    public function getUncategorisedLabel() : ?string;
+    
+    public function setUncategorisedLabel(?string $label) : IConfig;
 }

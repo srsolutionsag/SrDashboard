@@ -58,6 +58,10 @@ class ilSrDashboardConfigRepository implements IConfigRepository
                         $this->stringToArray($entry['configuration'])
                     );
                     break;
+                    
+                case IConfig::CNF_UNCATEGORISED_LABEL:
+                    $config->setUncategorisedLabel($entry['configuration']);
+                    break;
             }
         }
 
@@ -76,6 +80,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
         $this->updateSingleConfig(IConfig::CNF_DEFAULT_FILTER, $config->getDefaultFilter());
         $this->updateSingleConfig(IConfig::CNF_METADATA_SET, $config->getMetadataSet());
         $this->updateSingleConfig(IConfig::CNF_VISIBLE_TYPES, $config->getVisibleObjectTypes());
+        $this->updateSingleConfig(IConfig::CNF_UNCATEGORISED_LABEL, $config->getUncategorisedLabel());
 
         return $config;
     }
