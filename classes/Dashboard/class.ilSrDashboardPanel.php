@@ -90,8 +90,8 @@ class ilSrDashboardPanel implements IDashboardPanel
     public function getPanel() : Panel
     {
         $panel_content = array_merge([
-            $this->filter->getFilter(),
             $this->mode->getMode(),
+            $this->filter->getFilter(),
         ], $this->getListItems());
 
         return $this->panel_factory->standard(
