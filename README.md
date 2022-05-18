@@ -1,4 +1,4 @@
-# SrLifeCycleManager ILIAS Plugin
+# SrDashboard ILIAS Plugin
 
 This is an OpenSource project by sr solutions ag, CH-Burgdorf (https://sr.solutions)
 
