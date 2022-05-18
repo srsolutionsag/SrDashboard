@@ -90,14 +90,14 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
             /** @var $md_definitions ilAdvancedMDFieldDefinition[] */
             $md_definitions = $md_value->getDefinitions();
             foreach ($md_definitions as $md_definition) {
-                $md_record_id = (int) $md_definition->getRecordId();
+                $md_record_id = (int) $md_definition->getFieldId();
                 if (!in_array($md_record_id, $metadata_set, true)) {
                     continue;
                 }
 
                 $md_adt = $md_definition->getADT();
                 $value = $this->getAdtValue($md_adt);
-                if (null !== $value) {
+                if (null !== $value && '' !== $value) {
                     $value_wrappers[] = new MetadataValueWrapper(
                         $md_record_id,
                         $md_definition->getFieldId(),

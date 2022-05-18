@@ -1,6 +1,7 @@
 <?php declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+require_once __DIR__ . '/../vendor/autoload.php';
 
 use srag\Plugins\SrDashboard\Form\Config\ConfigFormProcessor;
 use srag\Plugins\SrDashboard\Form\Config\ConfigFormBuilder;

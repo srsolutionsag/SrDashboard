@@ -22,4 +22,11 @@ class ilSrDashboardPlugin extends ilUserInterfaceHookPlugin implements ITranslat
     {
         return 'SrDashboard';
     }
+    
+    protected function afterUninstall()
+    {
+        global $DIC;
+        $DIC->database()->dropTable('srdashboard_config', false);
+    }
+    
 }

@@ -10,6 +10,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use ILIAS\UI\Component\ViewControl\Factory as ViewControlFactory;
 use ILIAS\UI\Component\ViewControl\Mode;
 use srag\Plugins\SrDashboard\Metadata\MetadataValueWrapper;
+use srag\Plugins\SrDashboard\Dashboard\Hasher;
 
 /**
  * @author       Thibeau Fuhrer <thibeau@sr.solutions>
@@ -17,6 +18,8 @@ use srag\Plugins\SrDashboard\Metadata\MetadataValueWrapper;
  */
 class ilSrDashboardMode implements IDashboardMode
 {
+    use Hasher;
+    
     public const QUERY_PARAM_SHOW_BY = 'show';
     public const QUERY_PARAM_SHOW_CMD = 'jumpToSelectedItems';
 
@@ -97,7 +100,26 @@ class ilSrDashboardMode implements IDashboardMode
             self::QUERY_PARAM_SHOW_BY
         );
     }
-
+    
+    /**
+     * @return void
+     */
+    private function sortFieldValues() : void
+    {
+        $regex = '/[\D]+(?<sorting>[\d]+)/';
+        usort($this->field_values, function (MetadataValueWrapper $m1, MetadataValueWrapper $m2) use ($regex) {
+            preg_match($regex, $m1->getValue(), $first_matches);
+            preg_match($regex, $m2->getValue(), $second_matches);
+            $first_value = $first_matches['sorting'] ?? null;
+            $second_value = $second_matches['sorting'] ?? null;
+            
+            return strnatcasecmp(
+                    $first_value . $m1->getValue(),
+                    $second_value . $m2->getValue()
+                ) * -1; // remove * -1 to flip
+        });
+    }
+    
     /**
      * @return Mode
      */
@@ -112,9 +134,9 @@ class ilSrDashboardMode implements IDashboardMode
             $this->translator->txt($active_mode) :
             $active_mode
         ;
-
+        
         return $this->view_controls->mode(
-            $this->getModes(),
+            iterator_to_array($this->getModes()),
             ''
         )->withActive($active_mode);
     }
@@ -157,21 +179,21 @@ class ilSrDashboardMode implements IDashboardMode
     /**
      * @return string[]
      */
-    protected function getModes() : array
+    protected function getModes() : Generator
     {
-        $modes[$this->translator->txt(self::MODE_ALL)] = $this->getModeTarget(self::MODE_ALL);
-
+        yield "{$this->translator->txt(self::MODE_ALL)}" => "{$this->getModeTarget(self::MODE_ALL)}";
+        
+        $this->sortFieldValues();
+    
         foreach ($this->field_values as $field_value) {
             $value = $field_value->getValue();
             // NOTE that duplicate field-names will simply be overwritten.
             // if you want this improved, take a look at:
             // https://git.sr.solutions/ILIAS/Plugins/Custom/SrLifeCycleManager/-/blob/master/classes/Routine/class.ilSrRoutineList.php#L131
-            $modes[$value] = $this->getModeTarget((string) $value);
+            yield $value => $this->getModeTarget((string) $value);
         }
-
-        $modes[$this->translator->txt(self::MODE_UNDEFINED)] = $this->getModeTarget(self::MODE_UNDEFINED);
-
-        return $modes;
+        
+        yield $this->translator->txt(self::MODE_UNDEFINED) => $this->getModeTarget(self::MODE_UNDEFINED);
     }
 
     /**
@@ -183,7 +205,7 @@ class ilSrDashboardMode implements IDashboardMode
         $this->ctrl->setParameterByClass(
             ilDashboardGUI::class,
             self::QUERY_PARAM_SHOW_BY,
-            htmlspecialchars($filter)
+            $this->hash($filter)
         );
 
         return $this->ctrl->getLinkTargetByClass(
@@ -197,8 +219,11 @@ class ilSrDashboardMode implements IDashboardMode
      */
     protected function getActiveMode() : string
     {
+        $query_param = $this->request->getQueryParams()[self::QUERY_PARAM_SHOW_BY] ?? null;
+        $query_param = $query_param !== null ? $this->unhash($query_param) : null;
+        
         return
-            $this->request->getQueryParams()[self::QUERY_PARAM_SHOW_BY] ??
+            $query_param ??
             $this->config->getDefaultFilter() ??
             self::MODE_ALL
         ;
