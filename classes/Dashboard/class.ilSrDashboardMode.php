@@ -130,10 +130,19 @@ class ilSrDashboardMode implements IDashboardMode
         // the mode must be translated, if it's a custom one,
         // because withActive() only knows the labeled names,
         // which are translated in this case.
-        $active_mode = (self::MODE_ALL === $active_mode || self::MODE_UNDEFINED === $active_mode) ?
-            $this->translator->txt($active_mode) :
-            $active_mode
-        ;
+        switch ($active_mode) {
+            case self::MODE_ALL:
+                $active_mode =  $this->translator->txt(self::MODE_ALL);
+                break;
+            case self::MODE_UNDEFINED:
+                $active_mode =  $this->config->getUncategorisedLabel()
+                    ?? $this->translator->txt(self::MODE_UNDEFINED);
+                break;
+                
+            default:
+                $active_mode = $active_mode;
+                break;
+        }
         
         return $this->view_controls->mode(
             iterator_to_array($this->getModes()),
@@ -192,8 +201,10 @@ class ilSrDashboardMode implements IDashboardMode
             // https://git.sr.solutions/ILIAS/Plugins/Custom/SrLifeCycleManager/-/blob/master/classes/Routine/class.ilSrRoutineList.php#L131
             yield $value => $this->getModeTarget((string) $value);
         }
-        
-        yield $this->translator->txt(self::MODE_UNDEFINED) => $this->getModeTarget(self::MODE_UNDEFINED);
+    
+        yield $this->config->getUncategorisedLabel() ?? $this->translator->txt(
+                self::MODE_UNDEFINED
+            ) => $this->getModeTarget(self::MODE_UNDEFINED);
     }
 
     /**
