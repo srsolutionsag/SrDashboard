@@ -23,6 +23,7 @@ class ConfigFormBuilder extends AbstractFormBuilder
     public const INPUT_DEFAULT_FILTER = 'config_input_default_filter';
     public const INPUT_METADATA_SET = 'config_input_metadata_set';
     public const INPUT_VISIBLE_TYPES = 'config_input_visible_obj_types';
+    public const INPUT_UNCATEGORISED_LABEL = 'config_input_uncategorised_label';
 
     protected const INPUT_METADATA_SET_INFO = 'config_input_metadata_set_info';
     protected const MSG_EMPTY_VALUE = 'msg_empty_value';
@@ -96,6 +97,14 @@ class ConfigFormBuilder extends AbstractFormBuilder
         )->withValue(
             $this->config->getDefaultFilter() ?? ''
         );
+
+        $inputs[IConfig::CNF_UNCATEGORISED_LABEL] = $this->fields->text(
+            $this->translator->txt(self::INPUT_UNCATEGORISED_LABEL)
+        )->withValue(
+            $this->config->getUncategorisedLabel() ?? $this->translator->txt('undefined')
+        );
+        
+        
 
         return $this->forms->standard(
             $this->form_action,
