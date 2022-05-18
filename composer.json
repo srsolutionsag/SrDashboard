@@ -3,6 +3,9 @@
     "description": "",
     "type": "project",
     "license": "GPL-3.0",
+    "config": {
+        "optimize-autoloader": true
+    },
     "authors": [
         {
             "name": "Thibeau Fuhrer",
@@ -14,6 +17,9 @@
         "issues": "https://support.sr.solutions"
     },
     "autoload": {
+        "classmap": [
+            "./classes"
+        ],
         "psr-4": {
             "srag\\Plugins\\SrDashboard\\": "src/"
         }

@@ -20,11 +20,44 @@ class ComposerStaticInit9bf8b35ed651fa6abc3ab97c510723b2
         ),
     );
 
+    public static $classMap = array (
+        'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'ilSrDashboardConfigGUI' => __DIR__ . '/../..' . '/classes/class.ilSrDashboardConfigGUI.php',
+        'ilSrDashboardConfigRepository' => __DIR__ . '/../..' . '/classes/Repository/class.ilSrDashboardConfigRepository.php',
+        'ilSrDashboardFilter' => __DIR__ . '/../..' . '/classes/Dashboard/class.ilSrDashboardFilter.php',
+        'ilSrDashboardMetadataRepository' => __DIR__ . '/../..' . '/classes/Repository/class.ilSrDashboardMetadataRepository.php',
+        'ilSrDashboardMode' => __DIR__ . '/../..' . '/classes/Dashboard/class.ilSrDashboardMode.php',
+        'ilSrDashboardPanel' => __DIR__ . '/../..' . '/classes/Dashboard/class.ilSrDashboardPanel.php',
+        'ilSrDashboardPlugin' => __DIR__ . '/../..' . '/classes/class.ilSrDashboardPlugin.php',
+        'ilSrDashboardRepository' => __DIR__ . '/../..' . '/classes/Repository/class.ilSrDashboardRepository.php',
+        'ilSrDashboardUIHookGUI' => __DIR__ . '/../..' . '/classes/class.ilSrDashboardUIHookGUI.php',
+        'srag\\Plugins\\SrDashboard\\Config\\Config' => __DIR__ . '/../..' . '/src/Config/Config.php',
+        'srag\\Plugins\\SrDashboard\\Config\\IConfig' => __DIR__ . '/../..' . '/src/Config/IConfig.php',
+        'srag\\Plugins\\SrDashboard\\Config\\IConfigRepository' => __DIR__ . '/../..' . '/src/Config/IConfigRepository.php',
+        'srag\\Plugins\\SrDashboard\\Dashboard\\IDashboardFilter' => __DIR__ . '/../..' . '/src/Dashboard/IDashboardFilter.php',
+        'srag\\Plugins\\SrDashboard\\Dashboard\\IDashboardMode' => __DIR__ . '/../..' . '/src/Dashboard/IDashboardMode.php',
+        'srag\\Plugins\\SrDashboard\\Dashboard\\IDashboardPanel' => __DIR__ . '/../..' . '/src/Dashboard/IDashboardPanel.php',
+        'srag\\Plugins\\SrDashboard\\Dashboard\\IObjectFilterAware' => __DIR__ . '/../..' . '/src/Dashboard/IObjectFilterAware.php',
+        'srag\\Plugins\\SrDashboard\\Form\\AbstractFormBuilder' => __DIR__ . '/../..' . '/src/Form/AbstractFormBuilder.php',
+        'srag\\Plugins\\SrDashboard\\Form\\AbstractFormProcessor' => __DIR__ . '/../..' . '/src/Form/AbstractFormProcessor.php',
+        'srag\\Plugins\\SrDashboard\\Form\\Config\\ConfigFormBuilder' => __DIR__ . '/../..' . '/src/Form/Config/ConfigFormBuilder.php',
+        'srag\\Plugins\\SrDashboard\\Form\\Config\\ConfigFormProcessor' => __DIR__ . '/../..' . '/src/Form/Config/ConfigFormProcessor.php',
+        'srag\\Plugins\\SrDashboard\\Form\\IFormBuilder' => __DIR__ . '/../..' . '/src/Form/IFormBuilder.php',
+        'srag\\Plugins\\SrDashboard\\Form\\IFormProcessor' => __DIR__ . '/../..' . '/src/Form/IFormProcessor.php',
+        'srag\\Plugins\\SrDashboard\\ICommandClass' => __DIR__ . '/../..' . '/src/ICommandClass.php',
+        'srag\\Plugins\\SrDashboard\\IRepository' => __DIR__ . '/../..' . '/src/IRepository.php',
+        'srag\\Plugins\\SrDashboard\\ITranslator' => __DIR__ . '/../..' . '/src/ITranslator.php',
+        'srag\\Plugins\\SrDashboard\\Metadata\\IMetadataRepository' => __DIR__ . '/../..' . '/src/Metadata/IMetadataRepository.php',
+        'srag\\Plugins\\SrDashboard\\Metadata\\MetadataValueWrapper' => __DIR__ . '/../..' . '/src/Metadata/MetadataValueWrapper.php',
+        'srag\\Plugins\\SrDashboard\\Util\\SingletonTrait' => __DIR__ . '/../..' . '/src/Util/SingletonTrait.php',
+    );
+
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
             $loader->prefixLengthsPsr4 = ComposerStaticInit9bf8b35ed651fa6abc3ab97c510723b2::$prefixLengthsPsr4;
             $loader->prefixDirsPsr4 = ComposerStaticInit9bf8b35ed651fa6abc3ab97c510723b2::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit9bf8b35ed651fa6abc3ab97c510723b2::$classMap;
 
         }, null, ClassLoader::class);
     }
