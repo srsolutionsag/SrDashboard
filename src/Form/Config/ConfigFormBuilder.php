@@ -23,7 +23,8 @@ class ConfigFormBuilder extends AbstractFormBuilder
     public const INPUT_DEFAULT_FILTER = 'config_input_default_filter';
     public const INPUT_METADATA_SET = 'config_input_metadata_set';
     public const INPUT_VISIBLE_TYPES = 'config_input_visible_obj_types';
-    public const INPUT_UNCATEGORISED_LABEL = 'config_input_uncategorised_label';
+    public const INPUT_UNCATEGORISED_LABEL = 'config_input_uncategorized_label';
+    public const INPUT_FILTER_CASE_SENSITIVE= 'config_input_filter_case_sensitive';
 
     protected const INPUT_METADATA_SET_INFO = 'config_input_metadata_set_info';
     protected const MSG_EMPTY_VALUE = 'msg_empty_value';
@@ -103,8 +104,12 @@ class ConfigFormBuilder extends AbstractFormBuilder
         )->withValue(
             $this->config->getUncategorisedLabel() ?? $this->translator->txt('undefined')
         );
-        
-        
+
+        $inputs[IConfig::CNF_FILTER_CASE_SENSITIVE] = $this->fields->checkbox(
+            $this->translator->txt(self::INPUT_FILTER_CASE_SENSITIVE)
+        )->withValue(
+            $this->config->isFilterCaseSensitive()
+        );
 
         return $this->forms->standard(
             $this->form_action,

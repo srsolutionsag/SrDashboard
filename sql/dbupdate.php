@@ -59,3 +59,14 @@ if ($ilDB->tableExists($table_name)) {
     ]);
 }
 ?>
+<#4>
+<?php
+/** @var $ilDB ilDBInterface */
+$table_name = 'srdashboard_config';
+if ($ilDB->tableExists($table_name)) {
+    $ilDB->insert($table_name, [
+        'identifier'    => ['text', 'filter_case_sensitive'],
+        'configuration' => ['text', ''],
+    ]);
+}
+?>

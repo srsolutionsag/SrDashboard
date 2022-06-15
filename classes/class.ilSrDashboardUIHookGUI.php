@@ -34,11 +34,24 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
         $config = $repository->config()->get();
         $objects = $repository->getJoinedObjects();
 
+        // the parameter must be saved in case other commands
+        // are executed on the dashboard. Otherwise, the filters
+        // would reset.
+        $DIC->ctrl()->saveParameterByClass(
+            ilDashboardGUI::class,
+            ilSrDashboardMode::QUERY_PARAM_SHOW_BY
+        );
+
         $filter = new ilSrDashboardFilter(
             new ilUIService($DIC->http()->request(), $DIC->ui()),
             $DIC->ui()->factory()->input()->field(),
             $DIC->ctrl(),
-            $translator
+            $translator,
+            $config,
+            $DIC->ctrl()->getLinkTargetByClass(
+                ilDashboardGUI::class,
+                ilSrDashboardFilter::QUERY_PARAM_FILTER_CMD
+            )
         );
 
         $mode = new ilSrDashboardMode(
