@@ -34,6 +34,7 @@ class ComposerStaticInit9bf8b35ed651fa6abc3ab97c510723b2
         'srag\\Plugins\\SrDashboard\\Config\\Config' => __DIR__ . '/../..' . '/src/Config/Config.php',
         'srag\\Plugins\\SrDashboard\\Config\\IConfig' => __DIR__ . '/../..' . '/src/Config/IConfig.php',
         'srag\\Plugins\\SrDashboard\\Config\\IConfigRepository' => __DIR__ . '/../..' . '/src/Config/IConfigRepository.php',
+        'srag\\Plugins\\SrDashboard\\Dashboard\\Hasher' => __DIR__ . '/../..' . '/src/Dashboard/Hasher.php',
         'srag\\Plugins\\SrDashboard\\Dashboard\\IDashboardFilter' => __DIR__ . '/../..' . '/src/Dashboard/IDashboardFilter.php',
         'srag\\Plugins\\SrDashboard\\Dashboard\\IDashboardMode' => __DIR__ . '/../..' . '/src/Dashboard/IDashboardMode.php',
         'srag\\Plugins\\SrDashboard\\Dashboard\\IDashboardPanel' => __DIR__ . '/../..' . '/src/Dashboard/IDashboardPanel.php',

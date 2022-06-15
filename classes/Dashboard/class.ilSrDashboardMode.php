@@ -91,14 +91,6 @@ class ilSrDashboardMode implements IDashboardMode
         $this->config = $config;
         $this->ctrl = $ctrl;
         $this->field_values = $adv_field_values;
-
-        // the parameter must be saved in case other commands
-        // are executed on the dashboard. Otherwise, the filters
-        // would reset.
-        $this->ctrl->saveParameterByClass(
-            ilDashboardGUI::class,
-            self::QUERY_PARAM_SHOW_BY
-        );
     }
     
     /**
@@ -135,12 +127,7 @@ class ilSrDashboardMode implements IDashboardMode
                 $active_mode =  $this->translator->txt(self::MODE_ALL);
                 break;
             case self::MODE_UNDEFINED:
-                $active_mode =  $this->config->getUncategorisedLabel()
-                    ?? $this->translator->txt(self::MODE_UNDEFINED);
-                break;
-                
-            default:
-                $active_mode = $active_mode;
+                $active_mode = $this->getUndefinedLabel();
                 break;
         }
         
@@ -186,7 +173,7 @@ class ilSrDashboardMode implements IDashboardMode
     }
 
     /**
-     * @return string[]
+     * @return Generator
      */
     protected function getModes() : Generator
     {
@@ -201,10 +188,8 @@ class ilSrDashboardMode implements IDashboardMode
             // https://git.sr.solutions/ILIAS/Plugins/Custom/SrLifeCycleManager/-/blob/master/classes/Routine/class.ilSrRoutineList.php#L131
             yield $value => $this->getModeTarget((string) $value);
         }
-    
-        yield $this->config->getUncategorisedLabel() ?? $this->translator->txt(
-                self::MODE_UNDEFINED
-            ) => $this->getModeTarget(self::MODE_UNDEFINED);
+
+        yield $this->getUndefinedLabel() => $this->getModeTarget(self::MODE_UNDEFINED);
     }
 
     /**
@@ -238,5 +223,20 @@ class ilSrDashboardMode implements IDashboardMode
             $this->config->getDefaultFilter() ??
             self::MODE_ALL
         ;
+    }
+
+    /**
+     * helper function that returns the correct 'undefined' label name.
+     *
+     * @return string
+     */
+    protected function getUndefinedLabel() : string
+    {
+        // use empty-check instead of null-coalescing operator because
+        // default value after installation will be '' in the database.
+        return (empty(($configured_label = $this->config->getUncategorisedLabel()))) ?
+            $this->translator->txt(self::MODE_UNDEFINED) :
+            $configured_label
+            ;
     }
 }

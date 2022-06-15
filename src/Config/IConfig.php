@@ -28,11 +28,16 @@ interface IConfig
      * @var string config identifier the default filter that is active on the dashboard.
      */
     public const CNF_DEFAULT_FILTER = 'default_filter';
-    
+
     /**
      * @var string config identifier for the label of uncategorsied category.
      */
     public const CNF_UNCATEGORISED_LABEL = 'uncategorised_label';
+
+    /**
+     * @var string config identifier for whether ilSrDashboardFilter should filter case-sensitive.
+     */
+    public const CNF_FILTER_CASE_SENSITIVE = 'filter_case_sensitive';
 
     /**
      * @return string|null
@@ -81,4 +86,8 @@ interface IConfig
     public function getUncategorisedLabel() : ?string;
     
     public function setUncategorisedLabel(?string $label) : IConfig;
+
+    public function isFilterCaseSensitive() : bool;
+
+    public function setFilterCaseSensitive(bool $is_case_sensitive) : IConfig;
 }

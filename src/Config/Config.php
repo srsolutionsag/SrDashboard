@@ -28,10 +28,16 @@ class Config implements IConfig
      * @var string[]
      */
     protected $visible_obj_types;
+
     /**
      * @var string|null
      */
     protected $uncategorised_label;
+
+    /**
+     * @var bool
+     */
+    protected $is_filter_case_sensitive;
     
     /**
      * @param int[]       $metadata_set
@@ -44,13 +50,15 @@ class Config implements IConfig
         array $visible_obj_types = [],
         string $default_filter = null,
         string $title = null,
-        string $uncategorised_label = null
+        string $uncategorised_label = null,
+        bool $is_filter_case_sensitive = false
     ) {
         $this->title = $title;
         $this->metadata_set = $metadata_set;
         $this->default_filter = $default_filter;
         $this->visible_obj_types = $visible_obj_types;
         $this->uncategorised_label = $uncategorised_label;
+        $this->is_filter_case_sensitive = $is_filter_case_sensitive;
     }
 
     /**
@@ -131,5 +139,16 @@ class Config implements IConfig
         $this->uncategorised_label = $label;
         return $this;
     }
-    
+
+    public function isFilterCaseSensitive() : bool
+    {
+        return $this->is_filter_case_sensitive;
+    }
+
+    public function setFilterCaseSensitive(bool $is_case_sensitive) : IConfig
+    {
+        $this->is_filter_case_sensitive = $is_case_sensitive;
+        return $this;
+    }
+
 }

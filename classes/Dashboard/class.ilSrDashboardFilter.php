@@ -8,6 +8,7 @@ use ILIAS\UI\Component\Input\Container\Filter\Filter;
 use ILIAS\UI\Component\Input\Field\Factory as FieldFactory;
 use ILIAS\UI\Component\Input\Field\FilterInput;
 use ILIAS\UI\Component\Input\Container\Filter\Standard;
+use srag\Plugins\SrDashboard\Config\IConfig;
 
 /**
  * @author       Thibeau Fuhrer <thibeau@sr.solutions>
@@ -39,26 +40,42 @@ class ilSrDashboardFilter implements IDashboardFilter
     protected $translator;
 
     /**
+     * @var IConfig
+     */
+    protected $config;
+
+    /**
      * @var ilCtrl
      */
     protected $ctrl;
+
+    /**
+     * @var string
+     */
+    protected $base_action;
 
     /**
      * @param ilUIService  $ui_wrapper
      * @param FieldFactory $field_factory
      * @param ilCtrl       $ctrl
      * @param ITranslator  $translator
+     * @param IConfig      $config
+     * @param string       $base_action
      */
     public function __construct(
         ilUIService $ui_wrapper,
         FieldFactory $field_factory,
         ilCtrl $ctrl,
-        ITranslator $translator
+        ITranslator $translator,
+        IConfig $config,
+        string $base_action
     ) {
         $this->ui_wrapper = $ui_wrapper;
         $this->field_factory = $field_factory;
         $this->translator = $translator;
         $this->ctrl = $ctrl;
+        $this->config = $config;
+        $this->base_action = $base_action;
     }
 
     /**
@@ -68,7 +85,7 @@ class ilSrDashboardFilter implements IDashboardFilter
     {
         return $this->ui_wrapper->filter()->standard(
             self::class,
-            $this->getBaseAction(),
+            $this->base_action,
             $this->getFilterInputs(),
             $this->getFilterInputsVisibility()
         );
@@ -85,13 +102,18 @@ class ilSrDashboardFilter implements IDashboardFilter
             return $objects;
         }
 
-        return array_filter($objects, static function (array $object) use ($data) {
+        return array_filter($objects, function (array $object) use ($data) {
             $keep = true;
 
             // check if the given term is contained within the object title.
             // note that this method only recognizes EXACT matches.
             if (!empty($data[self::FILTER_INPUT_TITLE])) {
-                $keep = (false !== strpos($object['title'], $data[self::FILTER_INPUT_TITLE]));
+                // since v1.3.0 we can configure the case-sensitivity which must be considered here.
+                if (!$this->config->isFilterCaseSensitive()) {
+                    $keep = (false !== stripos($object['title'], $data[self::FILTER_INPUT_TITLE]));
+                } else {
+                    $keep = (false !== strpos($object['title'], $data[self::FILTER_INPUT_TITLE]));
+                }
             }
 
             // check if the object status is equal to the one submitted.
@@ -147,16 +169,5 @@ class ilSrDashboardFilter implements IDashboardFilter
             ->filter()
             ->getData($filter)
         ;
-    }
-
-    /**
-     * @return string
-     */
-    protected function getBaseAction() : string
-    {
-        return $this->ctrl->getLinkTargetByClass(
-            ilDashboardGUI::class,
-            self::QUERY_PARAM_FILTER_CMD
-        );
     }
 }

@@ -54,7 +54,8 @@ class ConfigFormProcessor extends AbstractFormProcessor
                 $post_data[IConfig::CNF_VISIBLE_TYPES],
                 $post_data[IConfig::CNF_DEFAULT_FILTER] ?? null,
                 $post_data[IConfig::CNF_TITLE] ?? null,
-                $post_data[IConfig::CNF_UNCATEGORISED_LABEL] ?? null
+                $post_data[IConfig::CNF_UNCATEGORISED_LABEL] ?? null,
+                $post_data[IConfig::CNF_FILTER_CASE_SENSITIVE] ?? false
             )
         );
     }
