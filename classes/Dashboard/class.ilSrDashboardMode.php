@@ -216,6 +216,20 @@ class ilSrDashboardMode implements IDashboardMode
     protected function getActiveMode() : string
     {
         $query_param = $this->request->getQueryParams()[self::QUERY_PARAM_SHOW_BY] ?? null;
+
+        if($this->config->storeActiveFilterInSession())
+        {
+            if($query_param !== null)
+            {
+                ilSession::set(
+                    self::QUERY_PARAM_SHOW_BY,
+                    $query_param
+                );
+            } else {
+                $query_param = ilSession::get(self::QUERY_PARAM_SHOW_BY);
+            }
+        }
+
         $query_param = $query_param !== null ? $this->unhash($query_param) : null;
         
         return
