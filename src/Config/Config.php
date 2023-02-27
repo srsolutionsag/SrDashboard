@@ -25,6 +25,11 @@ class Config implements IConfig
     protected $default_filter;
 
     /**
+     * @var bool
+     */
+    protected $store_active_filter_in_session;
+
+    /**
      * @var string[]
      */
     protected $visible_obj_types;
@@ -43,12 +48,14 @@ class Config implements IConfig
      * @param int[]       $metadata_set
      * @param string[]    $visible_obj_types
      * @param string|null $default_filter
+     * @param bool $store_active_filter_in_session
      * @param string|null $title
      */
     public function __construct(
         array $metadata_set,
         array $visible_obj_types = [],
         string $default_filter = null,
+        bool $store_active_filter_in_session = false,
         string $title = null,
         string $uncategorised_label = null,
         bool $is_filter_case_sensitive = false
@@ -56,6 +63,7 @@ class Config implements IConfig
         $this->title = $title;
         $this->metadata_set = $metadata_set;
         $this->default_filter = $default_filter;
+        $this->store_active_filter_in_session = $store_active_filter_in_session;
         $this->visible_obj_types = $visible_obj_types;
         $this->uncategorised_label = $uncategorised_label;
         $this->is_filter_case_sensitive = $is_filter_case_sensitive;
@@ -109,6 +117,17 @@ class Config implements IConfig
     public function setDefaultFilter(?string $filter) : IConfig
     {
         $this->default_filter = $filter;
+        return $this;
+    }
+
+    public function storeActiveFilterInSession() : bool
+    {
+        return $this->store_active_filter_in_session;
+    }
+
+    public function setStoreActiveFilterInSession(bool $store_active_filter_in_session) : IConfig
+    {
+        $this->store_active_filter_in_session = $store_active_filter_in_session;
         return $this;
     }
 

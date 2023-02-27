@@ -1,5 +1,9 @@
 # SrDashboard Changelog
 
+# v1.4.0
+
+- Added option to store active filter in session.
+
 # v1.3.0
 
 - Fixed an issue where applying a filter activated the wrong/another mode.

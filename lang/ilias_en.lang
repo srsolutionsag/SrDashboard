@@ -1,5 +1,6 @@
 config_input_title#:#Dashboard title
 config_input_default_filter#:#Default filter
+config_input_store_active_filter_in_session#:#Store active filter in session
 config_input_metadata_set#:#Metadata
 config_input_metadata_set_info#:#Afther this metadata the objects will be categorised.
 config_input_visible_obj_types#:#Visible object-types

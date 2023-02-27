@@ -30,6 +30,11 @@ interface IConfig
     public const CNF_DEFAULT_FILTER = 'default_filter';
 
     /**
+     * @var string config identifier for whether the active filter shall be stored in the session.
+     */
+    public const CNF_STORE_ACTIVE_FILTER_IN_SESSION = 'store_active_filter_in_session';
+
+    /**
      * @var string config identifier for the label of uncategorsied category.
      */
     public const CNF_UNCATEGORISED_LABEL = 'uncategorised_label';
@@ -71,6 +76,17 @@ interface IConfig
      * @return IConfig
      */
     public function setDefaultFilter(?string $filter) : IConfig;
+
+    /**
+     * @return bool
+     */
+    public function storeActiveFilterInSession() : bool;
+
+    /**
+     * @param bool $store_active_filter_in_session
+     * @return IConfig
+     */
+    public function setStoreActiveFilterInSession(bool $store_active_filter_in_session) : IConfig;
 
     /**
      * @return array

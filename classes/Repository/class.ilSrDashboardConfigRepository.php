@@ -47,6 +47,10 @@ class ilSrDashboardConfigRepository implements IConfigRepository
                     $config->setDefaultFilter($entry['configuration']);
                     break;
 
+                case IConfig::CNF_STORE_ACTIVE_FILTER_IN_SESSION:
+                    $config->setStoreActiveFilterInSession((bool) $entry['configuration']);
+                    break;
+
                 case IConfig::CNF_METADATA_SET:
                     $config->setMetadataSet(
                         $this->stringToArray($entry['configuration'], true)
@@ -82,6 +86,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
     {
         $this->updateSingleConfig(IConfig::CNF_TITLE, $config->getTitle());
         $this->updateSingleConfig(IConfig::CNF_DEFAULT_FILTER, $config->getDefaultFilter());
+        $this->updateSingleConfig(IConfig::CNF_STORE_ACTIVE_FILTER_IN_SESSION, $config->storeActiveFilterInSession());
         $this->updateSingleConfig(IConfig::CNF_METADATA_SET, $config->getMetadataSet());
         $this->updateSingleConfig(IConfig::CNF_VISIBLE_TYPES, $config->getVisibleObjectTypes());
         $this->updateSingleConfig(IConfig::CNF_UNCATEGORISED_LABEL, $config->getUncategorisedLabel());
@@ -164,6 +169,6 @@ class ilSrDashboardConfigRepository implements IConfigRepository
      */
     protected function empty() : IConfig
     {
-        return new Config([], [], null, null);
+        return new Config([], [], null, false, null);
     }
 }

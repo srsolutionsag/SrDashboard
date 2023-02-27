@@ -21,6 +21,7 @@ class ConfigFormBuilder extends AbstractFormBuilder
 {
     public const INPUT_TITLE = 'config_input_title';
     public const INPUT_DEFAULT_FILTER = 'config_input_default_filter';
+    public const INPUT_STORE_ACTIVE_FILTER_IN_SESSION= 'config_input_store_active_filter_in_session';
     public const INPUT_METADATA_SET = 'config_input_metadata_set';
     public const INPUT_VISIBLE_TYPES = 'config_input_visible_obj_types';
     public const INPUT_UNCATEGORISED_LABEL = 'config_input_uncategorized_label';
@@ -97,6 +98,12 @@ class ConfigFormBuilder extends AbstractFormBuilder
             $this->translator->txt(self::INPUT_DEFAULT_FILTER)
         )->withValue(
             $this->config->getDefaultFilter() ?? ''
+        );
+
+        $inputs[IConfig::CNF_STORE_ACTIVE_FILTER_IN_SESSION] = $this->fields->checkbox(
+            $this->translator->txt(self::INPUT_STORE_ACTIVE_FILTER_IN_SESSION)
+        )->withValue(
+            $this->config->storeActiveFilterInSession()
         );
 
         $inputs[IConfig::CNF_UNCATEGORISED_LABEL] = $this->fields->text(
