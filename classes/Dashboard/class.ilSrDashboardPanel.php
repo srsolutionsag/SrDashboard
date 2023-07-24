@@ -22,6 +22,10 @@ class ilSrDashboardPanel implements IDashboardPanel
      * @var array<string, ilObjectListGUI>
      */
     protected static $list_gui_cache = [];
+    /**
+     * @var ilPDMembershipBlockGUI
+     */
+    protected $container;
 
     /**
      * @var IDashboardFilter
@@ -82,6 +86,7 @@ class ilSrDashboardPanel implements IDashboardPanel
         $this->objects = $mode->filter(
             $filter->filter($objects)
         );
+        $this->container = new ilPDMembershipBlockGUI();
     }
 
     /**
@@ -136,7 +141,9 @@ class ilSrDashboardPanel implements IDashboardPanel
         }
 
         $list_gui = ilObjectListGUIFactory::_getListGUIByType($type);
+        $list_gui->setContainerObject($this->container);
 
+        $list_gui->enableCommands(true, false);
         $list_gui->enableNotes(false);
         $list_gui->enableComments(false);
         $list_gui->enableTags(false);
@@ -147,8 +154,7 @@ class ilSrDashboardPanel implements IDashboardPanel
         $list_gui->enableCopy(false);
         $list_gui->enableLink(false);
         $list_gui->enableInfoScreen(true);
-        $list_gui->enableSubscribe(false);
-        $list_gui->enableCommands(true);
+        $list_gui->enableSubscribe(true);
 
         return $list_gui;
     }
