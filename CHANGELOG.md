@@ -1,5 +1,9 @@
 # SrDashboard Changelog
 
+# v1.4.1
+
+- Fixed an issue where the "add to favourites" action did not appear.
+
 # v1.4.0
 
 - Added option to store active filter in session.
