@@ -70,7 +70,8 @@ class ConfigFormBuilder extends AbstractFormBuilder
     public function getForm() : UIForm
     {
         $inputs[IConfig::CNF_TITLE] = $this->fields->text(
-            $this->translator->txt(self::INPUT_TITLE)
+            $this->translator->txt(self::INPUT_TITLE),
+            $this->translator->txt(self::INPUT_TITLE . '_byline')
         )->withValue(
             $this->config->getTitle() ?? ''
         );
@@ -89,31 +90,36 @@ class ConfigFormBuilder extends AbstractFormBuilder
 
         $inputs[IConfig::CNF_VISIBLE_TYPES] = $this->fields->multiSelect(
             $this->translator->txt(self::INPUT_VISIBLE_TYPES),
-            $this->getObjectTypeOptions()
+            $this->getObjectTypeOptions(),
+            $this->translator->txt(self::INPUT_VISIBLE_TYPES . '_byline')
         )->withValue(
             $this->config->getVisibleObjectTypes()
         );
 
         $inputs[IConfig::CNF_DEFAULT_FILTER] = $this->fields->text(
-            $this->translator->txt(self::INPUT_DEFAULT_FILTER)
+            $this->translator->txt(self::INPUT_DEFAULT_FILTER),
+            $this->translator->txt(self::INPUT_DEFAULT_FILTER . '_byline')
         )->withValue(
             $this->config->getDefaultFilter() ?? ''
         );
 
         $inputs[IConfig::CNF_STORE_ACTIVE_FILTER_IN_SESSION] = $this->fields->checkbox(
-            $this->translator->txt(self::INPUT_STORE_ACTIVE_FILTER_IN_SESSION)
+            $this->translator->txt(self::INPUT_STORE_ACTIVE_FILTER_IN_SESSION),
+            $this->translator->txt(self::INPUT_STORE_ACTIVE_FILTER_IN_SESSION . '_byline')
         )->withValue(
             $this->config->storeActiveFilterInSession()
         );
 
         $inputs[IConfig::CNF_UNCATEGORISED_LABEL] = $this->fields->text(
-            $this->translator->txt(self::INPUT_UNCATEGORISED_LABEL)
+            $this->translator->txt(self::INPUT_UNCATEGORISED_LABEL),
+            $this->translator->txt(self::INPUT_UNCATEGORISED_LABEL . '_byline')
         )->withValue(
             $this->config->getUncategorisedLabel() ?? $this->translator->txt('undefined')
         );
 
         $inputs[IConfig::CNF_FILTER_CASE_SENSITIVE] = $this->fields->checkbox(
-            $this->translator->txt(self::INPUT_FILTER_CASE_SENSITIVE)
+            $this->translator->txt(self::INPUT_FILTER_CASE_SENSITIVE),
+            $this->translator->txt(self::INPUT_FILTER_CASE_SENSITIVE . '_byline')
         )->withValue(
             $this->config->isFilterCaseSensitive()
         );

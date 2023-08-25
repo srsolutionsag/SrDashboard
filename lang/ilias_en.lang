@@ -1,11 +1,17 @@
-config_input_title#:#Dashboard title
-config_input_default_filter#:#Default filter
-config_input_store_active_filter_in_session#:#Store active filter in session
-config_input_metadata_set#:#Metadata
-config_input_metadata_set_info#:#Afther this metadata the objects will be categorised.
-config_input_visible_obj_types#:#Visible object-types
-config_input_uncategorized_label#:#Label for Category 'Uncategorised'
-config_input_filter_case_sensitive#:#Filter case-sensitive?
+config_input_title#:#Dashboard Title
+config_input_title_byline#:#The title is displayed above the list of objects.
+config_input_default_filter#:#Standard categorization
+config_input_default_filter_byline#:#After login, the selected category is displayed as the default categorization.
+config_input_store_active_filter_in_session#:#Store active categorization in session
+config_input_store_active_filter_in_session_byline#:#The last selected categorization is saved in the session and selected the next time the dashboard is opened
+config_input_metadata_set#:#Metadata-Fields for categorization
+config_input_metadata_set_info#:#According to this metadata the objects are categorized. Multiple selected metadata fields are treated equally.
+config_input_visible_obj_types#:#Displayed object types
+config_input_visible_obj_types_byline#:#The selected object types are displayed in the dashboard.
+config_input_uncategorized_label#:#Label for categorization 'Uncategorised'
+config_input_uncategorized_label_byline#:#All objects that have no values in the selected metadata fields are displayed in this category. By default, this category is called 'Uncategorized'.
+config_input_filter_case_sensitive#:#Case-sensitive filter
+config_input_filter_case_sensitive_byline#:#The filter for object titles is case-sensitive.
 
 msg_config_success#:#Configuration(s) successfully updated.
 msg_empty_value#:#You must submit a value.

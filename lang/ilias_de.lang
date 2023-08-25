@@ -1,11 +1,17 @@
 config_input_title#:#Dashboard Titel
-config_input_default_filter#:#Standardfilter
-config_input_store_active_filter_in_session#:#Aktiven Filter in Session speichern
+config_input_title_byline#:#Der Titel wird oberhalb der Auflistung der Objekte angezeigt.
+config_input_default_filter#:#Standard-Kategorisierung
+config_input_default_filter_byline#:#Nach erfolgtem Login wird als Standard-Kategorisierung die ausgewählte Kategorie angezeigt.
+config_input_store_active_filter_in_session#:#Ausgewählte Kategorisierung in Session speichern
+config_input_store_active_filter_in_session_byline#:#Die zuletzt gewählte Kategorisierung wird in der Session gespeichert und beim nächsten Aufruf des Dashboards gewählt.
 config_input_metadata_set#:#Metadaten
-config_input_metadata_set_info#:#Nach diesen Metadaten werden die Objekte kategorisiert.
-config_input_visible_obj_types#:#Sichtbare Objekttypen
+config_input_metadata_set_info#:#Nach diesen Metadaten werden die Objekte kategorisiert. Mehrere ausgewählte Metadaten-Felder werden gleichbedeutend behandelt.
+config_input_visible_obj_types#:#Angezeigte Objekttypen
+config_input_visible_obj_types_byline#:#Die ausgewählten Objekttypen werden in dem Dashboard angezeigt.
 config_input_uncategorized_label#:#Label für Kategorie 'Unkategorisiert'
-config_input_filter_case_sensitive#:#Filter case-sensitive?
+config_input_uncategorized_label_byline#:#Alle Objekte, welche in den ausgewählten Metadaten-Feldern keine Werte haben, werden in dieser Kategorie angezeigt. Standardmässig heisst diese Kategorie 'Unkategorisiert'.
+config_input_filter_case_sensitive#:#Gross-/Kleinschreibung berücksichtigen
+config_input_filter_case_sensitive_byline#:#Der Filter für Objekttitel berücksichtigt Gross-/Kleinschreibung.
 
 msg_config_success#:#Konfiguration(en) wurden erfolgreich gespeichert.
 msg_empty_value#:#Du musst einen Wert eingeben.
