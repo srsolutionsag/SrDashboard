@@ -13,6 +13,8 @@ use ILIAS\UI\Component\Input\Container\Form\Form as UIForm;
 use ILIAS\UI\Component\Input\Field\Factory as FieldFactory;
 use Closure;
 use ILIAS\Refinery\Constraint;
+use srag\Plugins\SrDashboard\IRepository;
+use srag\Plugins\SrDashboard\Metadata\IMetadataRepository;
 
 /**
  * @author Thibeau Fuhrer <thibeau@sr.solutions>
@@ -21,14 +23,18 @@ class ConfigFormBuilder extends AbstractFormBuilder
 {
     public const INPUT_TITLE = 'config_input_title';
     public const INPUT_DEFAULT_FILTER = 'config_input_default_filter';
-    public const INPUT_STORE_ACTIVE_FILTER_IN_SESSION= 'config_input_store_active_filter_in_session';
+    public const INPUT_STORE_ACTIVE_FILTER_IN_SESSION = 'config_input_store_active_filter_in_session';
     public const INPUT_METADATA_SET = 'config_input_metadata_set';
     public const INPUT_VISIBLE_TYPES = 'config_input_visible_obj_types';
     public const INPUT_UNCATEGORISED_LABEL = 'config_input_uncategorized_label';
-    public const INPUT_FILTER_CASE_SENSITIVE= 'config_input_filter_case_sensitive';
+    public const INPUT_FILTER_CASE_SENSITIVE = 'config_input_filter_case_sensitive';
 
     protected const INPUT_METADATA_SET_INFO = 'config_input_metadata_set_info';
     protected const MSG_EMPTY_VALUE = 'msg_empty_value';
+    /**
+     * @var IMetadataRepository
+     */
+    protected $metadata_repository;
 
     /**
      * @var string
@@ -55,6 +61,7 @@ class ConfigFormBuilder extends AbstractFormBuilder
         FieldFactory $fields,
         Refinery $refinery,
         IConfig $config,
+        IMetadataRepository $metadata_repository,
         string $form_action,
         string $ajax_source
     ) {
@@ -62,6 +69,7 @@ class ConfigFormBuilder extends AbstractFormBuilder
 
         $this->ajax_source = $ajax_source;
         $this->config = $config;
+        $this->metadata_repository = $metadata_repository;
     }
 
     /**
@@ -75,17 +83,13 @@ class ConfigFormBuilder extends AbstractFormBuilder
             $this->config->getTitle() ?? ''
         );
 
-        $inputs[IConfig::CNF_METADATA_SET] = $this->fields->tag(
+        $fields_as_array = $this->metadata_repository->getFieldsAsArray();
+        $inputs[IConfig::CNF_METADATA_SET] = $this->fields->multiSelect(
             $this->translator->txt(self::INPUT_METADATA_SET),
-            [], // all values are user-generated
-            $this->translator->txt(self::INPUT_METADATA_SET_INFO)
-        )->withAdditionalOnLoadCode(
-            $this->getAjaxMetadataClosure()
-        )->withAdditionalTransformation(
-            $this->getNotEmptyValidationConstraint()
+            $fields_as_array
         )->withValue(
-            array_map('strval', $this->config->getMetadataSet())
-        )->withRequired(true);
+            array_intersect($this->config->getMetadataSet(), array_keys($fields_as_array))
+        );
 
         $inputs[IConfig::CNF_VISIBLE_TYPES] = $this->fields->multiSelect(
             $this->translator->txt(self::INPUT_VISIBLE_TYPES),

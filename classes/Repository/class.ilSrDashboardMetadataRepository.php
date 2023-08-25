@@ -110,6 +110,27 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
         return $value_wrappers;
     }
 
+    public function getFieldsAsArray() : array
+    {
+        $query = "
+            SELECT
+                field_id,
+                adv_mdf_definition.title as field_name,
+                adv_md_record.title as record_name,
+                CONCAT( adv_md_record.title, ': ',adv_mdf_definition.title) as field_record_name
+            FROM adv_mdf_definition
+            LEFT JOIN adv_md_record ON adv_mdf_definition.record_id = adv_md_record.record_id
+            WHERE adv_md_record.active = 1 AND adv_md_record.title IS NOT NULL AND adv_md_record.title != '';
+        ";
+        $result = $this->database->query($query);
+        $fields = [];
+        while ($row = $this->database->fetchAssoc($result)) {
+            $fields[(int) $row['field_id']] = $row['field_record_name'];
+        }
+
+        return $fields;
+    }
+
     /**
      * @param ilADT $field
      * @return mixed
