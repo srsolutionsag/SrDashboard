@@ -2,6 +2,8 @@
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
+use srag\Plugins\SrDashboard\Config\Config;
+
 /**
  * @author       Thibeau Fuhrer <thibeau@sr.solutions>
  * @noinspection AutoloadingIssuesInspection
@@ -10,6 +12,7 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
 {
     protected const MAIN_COMP = 'Services/Dashboard';
     protected const MAIN_PART = 'center_column';
+
 
     /**
      * @param string $a_comp
@@ -73,8 +76,14 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
             $objects
         );
 
+        $content = $DIC->ui()->renderer()->render($panel->getPanel());
+
+        if ($config->getShowFavoritesMode() === Config::FAVORITES_MODE_CORE) {
+            $content = $this->prependCoreFavorites($content);
+        }
+
         return $this->replace(
-            $DIC->ui()->renderer()->render($panel->getPanel())
+            $content
         );
     }
 
@@ -88,5 +97,12 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
             'mode' => self::REPLACE,
             'html' => $html,
         ];
+    }
+
+    private function prependCoreFavorites(string $content) : string
+    {
+        $block = new ilPDSelectedItemsBlockGUI();
+
+        return $block->getHTML() . $content;
     }
 }

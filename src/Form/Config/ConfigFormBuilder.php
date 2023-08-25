@@ -13,6 +13,7 @@ use ILIAS\UI\Component\Input\Container\Form\Form as UIForm;
 use ILIAS\UI\Component\Input\Field\Factory as FieldFactory;
 use Closure;
 use ILIAS\Refinery\Constraint;
+use srag\Plugins\SrDashboard\Config\Config;
 
 /**
  * @author Thibeau Fuhrer <thibeau@sr.solutions>
@@ -21,13 +22,15 @@ class ConfigFormBuilder extends AbstractFormBuilder
 {
     public const INPUT_TITLE = 'config_input_title';
     public const INPUT_DEFAULT_FILTER = 'config_input_default_filter';
-    public const INPUT_STORE_ACTIVE_FILTER_IN_SESSION= 'config_input_store_active_filter_in_session';
+    public const INPUT_STORE_ACTIVE_FILTER_IN_SESSION = 'config_input_store_active_filter_in_session';
     public const INPUT_METADATA_SET = 'config_input_metadata_set';
     public const INPUT_VISIBLE_TYPES = 'config_input_visible_obj_types';
     public const INPUT_UNCATEGORISED_LABEL = 'config_input_uncategorized_label';
-    public const INPUT_FILTER_CASE_SENSITIVE= 'config_input_filter_case_sensitive';
+    public const INPUT_FILTER_CASE_SENSITIVE = 'config_input_filter_case_sensitive';
 
     protected const INPUT_METADATA_SET_INFO = 'config_input_metadata_set_info';
+
+    protected const INPUT_SHOW_FAVORITES_MODE = 'config_input_show_favorites_mode';
     protected const MSG_EMPTY_VALUE = 'msg_empty_value';
 
     /**
@@ -122,6 +125,13 @@ class ConfigFormBuilder extends AbstractFormBuilder
             $this->translator->txt(self::INPUT_FILTER_CASE_SENSITIVE . '_byline')
         )->withValue(
             $this->config->isFilterCaseSensitive()
+        );
+
+        $inputs[IConfig::CNF_SHOW_FAVORITES_MODE] = $this->fields->checkbox(
+            $this->translator->txt(self::INPUT_SHOW_FAVORITES_MODE),
+            $this->translator->txt(self::INPUT_SHOW_FAVORITES_MODE . '_byline')
+        )->withValue(
+            $this->config->getShowFavoritesMode() === Config::FAVORITES_MODE_CORE // currently we only use OFF or CORE but we can extend that later to a specific plugin version of favorites
         );
 
         return $this->forms->standard(

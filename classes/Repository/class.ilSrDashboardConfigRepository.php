@@ -62,13 +62,17 @@ class ilSrDashboardConfigRepository implements IConfigRepository
                         $this->stringToArray($entry['configuration'])
                     );
                     break;
-                    
+
                 case IConfig::CNF_UNCATEGORISED_LABEL:
                     $config->setUncategorisedLabel($entry['configuration']);
                     break;
 
                 case IConfig::CNF_FILTER_CASE_SENSITIVE:
                     $config->setFilterCaseSensitive((bool) $entry['configuration']);
+                    break;
+
+                case IConfig::CNF_SHOW_FAVORITES_MODE:
+                    $config->setShowFavoritesMode((int) $entry['configuration']);
                     break;
             }
         }
@@ -91,6 +95,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
         $this->updateSingleConfig(IConfig::CNF_VISIBLE_TYPES, $config->getVisibleObjectTypes());
         $this->updateSingleConfig(IConfig::CNF_UNCATEGORISED_LABEL, $config->getUncategorisedLabel());
         $this->updateSingleConfig(IConfig::CNF_FILTER_CASE_SENSITIVE, $config->isFilterCaseSensitive());
+        $this->updateSingleConfig(IConfig::CNF_SHOW_FAVORITES_MODE, $config->getShowFavoritesMode());
 
         return $config;
     }

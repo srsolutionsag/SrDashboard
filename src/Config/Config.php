@@ -9,6 +9,9 @@ namespace srag\Plugins\SrDashboard\Config;
  */
 class Config implements IConfig
 {
+    public const FAVORITES_MODE_OFF = 0;
+    public const FAVORITES_MODE_CORE = 1;
+
     /**
      * @var string|null
      */
@@ -43,7 +46,12 @@ class Config implements IConfig
      * @var bool
      */
     protected $is_filter_case_sensitive;
-    
+
+    /**
+     * @var int
+     */
+    protected $show_favorites_mode = self::FAVORITES_MODE_OFF;
+
     /**
      * @param int[]       $metadata_set
      * @param string[]    $visible_obj_types
@@ -58,7 +66,8 @@ class Config implements IConfig
         bool $store_active_filter_in_session = false,
         string $title = null,
         string $uncategorised_label = null,
-        bool $is_filter_case_sensitive = false
+        bool $is_filter_case_sensitive = false,
+        int $show_favorites_mode = self::FAVORITES_MODE_OFF
     ) {
         $this->title = $title;
         $this->metadata_set = $metadata_set;
@@ -67,6 +76,7 @@ class Config implements IConfig
         $this->visible_obj_types = $visible_obj_types;
         $this->uncategorised_label = $uncategorised_label;
         $this->is_filter_case_sensitive = $is_filter_case_sensitive;
+        $this->show_favorites_mode = $show_favorites_mode;
     }
 
     /**
@@ -147,12 +157,12 @@ class Config implements IConfig
         $this->visible_obj_types = $types;
         return $this;
     }
-    
+
     public function getUncategorisedLabel() : ?string
     {
         return $this->uncategorised_label;
     }
-    
+
     public function setUncategorisedLabel(?string $label) : IConfig
     {
         $this->uncategorised_label = $label;
@@ -170,4 +180,14 @@ class Config implements IConfig
         return $this;
     }
 
+    public function setShowFavoritesMode(int $mode) : IConfig
+    {
+        $this->show_favorites_mode = $mode;
+        return $this;
+    }
+
+    public function getShowFavoritesMode() : int
+    {
+        return $this->show_favorites_mode;
+    }
 }

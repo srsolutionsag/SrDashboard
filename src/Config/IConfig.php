@@ -45,6 +45,11 @@ interface IConfig
     public const CNF_FILTER_CASE_SENSITIVE = 'filter_case_sensitive';
 
     /**
+     * @var string config identifier for whether ilSrDashboardFilter should filter case-sensitive.
+     */
+    public const CNF_SHOW_FAVORITES_MODE = 'show_favorites_mode';
+
+    /**
      * @return string|null
      */
     public function getTitle() : ?string;
@@ -98,12 +103,16 @@ interface IConfig
      * @return IConfig
      */
     public function setVisibleObjectTypes(array $types) : IConfig;
-    
+
     public function getUncategorisedLabel() : ?string;
-    
+
     public function setUncategorisedLabel(?string $label) : IConfig;
 
     public function isFilterCaseSensitive() : bool;
 
     public function setFilterCaseSensitive(bool $is_case_sensitive) : IConfig;
+
+    public function setShowFavoritesMode(int $mode) : IConfig;
+
+    public function getShowFavoritesMode() : int;
 }

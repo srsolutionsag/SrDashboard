@@ -81,3 +81,14 @@ if ($ilDB->tableExists($table_name)) {
     ]);
 }
 ?>
+<#6>
+<?php
+/** @var $ilDB ilDBInterface */
+$table_name = 'srdashboard_config';
+if ($ilDB->tableExists($table_name)) {
+    $ilDB->insert($table_name, [
+        'identifier'    => ['text', 'show_favorites_mode'],
+        'configuration' => ['text', ''],
+    ]);
+}
+?>

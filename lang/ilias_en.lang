@@ -12,6 +12,8 @@ config_input_uncategorized_label#:#Label for categorization 'Uncategorised'
 config_input_uncategorized_label_byline#:#All objects that have no values in the selected metadata fields are displayed in this category. By default, this category is called 'Uncategorized'.
 config_input_filter_case_sensitive#:#Case-sensitive filter
 config_input_filter_case_sensitive_byline#:#The filter for object titles is case-sensitive.
+config_input_show_favorites_mode#:#Show Favorites
+config_input_show_favorites_mode_byline#:#The ILIAS Core favorites are displayed above the categorized objects as a separate panel.
 
 msg_config_success#:#Configuration(s) successfully updated.
 msg_empty_value#:#You must submit a value.

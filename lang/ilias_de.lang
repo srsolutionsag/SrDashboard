@@ -12,6 +12,8 @@ config_input_uncategorized_label#:#Label für Kategorie 'Unkategorisiert'
 config_input_uncategorized_label_byline#:#Alle Objekte, welche in den ausgewählten Metadaten-Feldern keine Werte haben, werden in dieser Kategorie angezeigt. Standardmässig heisst diese Kategorie 'Unkategorisiert'.
 config_input_filter_case_sensitive#:#Gross-/Kleinschreibung berücksichtigen
 config_input_filter_case_sensitive_byline#:#Der Filter für Objekttitel berücksichtigt Gross-/Kleinschreibung.
+config_input_show_favorites_mode#:#Favoriten anzeigen
+config_input_show_favorites_mode_byline#:#Die Favoriten des ILIAS Core werden oberhalb der kategorisierten Objekte als eigenes Panel angezeigt.
 
 msg_config_success#:#Konfiguration(en) wurden erfolgreich gespeichert.
 msg_empty_value#:#Du musst einen Wert eingeben.
