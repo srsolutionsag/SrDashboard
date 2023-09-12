@@ -181,6 +181,7 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
             $DIC->ui()->factory()->input()->field(),
             $DIC->refinery(),
             $this->repository->config()->get(),
+            $this->repository->metadata(),
             $this->getFormAction(),
             $this->getAjaxSource()
         );

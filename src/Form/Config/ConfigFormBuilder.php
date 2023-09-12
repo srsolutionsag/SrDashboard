@@ -13,6 +13,8 @@ use ILIAS\UI\Component\Input\Container\Form\Form as UIForm;
 use ILIAS\UI\Component\Input\Field\Factory as FieldFactory;
 use Closure;
 use ILIAS\Refinery\Constraint;
+use srag\Plugins\SrDashboard\IRepository;
+use srag\Plugins\SrDashboard\Metadata\IMetadataRepository;
 use srag\Plugins\SrDashboard\Config\Config;
 
 /**
@@ -32,6 +34,10 @@ class ConfigFormBuilder extends AbstractFormBuilder
 
     protected const INPUT_SHOW_FAVORITES_MODE = 'config_input_show_favorites_mode';
     protected const MSG_EMPTY_VALUE = 'msg_empty_value';
+    /**
+     * @var IMetadataRepository
+     */
+    protected $metadata_repository;
 
     /**
      * @var string
@@ -58,6 +64,7 @@ class ConfigFormBuilder extends AbstractFormBuilder
         FieldFactory $fields,
         Refinery $refinery,
         IConfig $config,
+        IMetadataRepository $metadata_repository,
         string $form_action,
         string $ajax_source
     ) {
@@ -65,6 +72,7 @@ class ConfigFormBuilder extends AbstractFormBuilder
 
         $this->ajax_source = $ajax_source;
         $this->config = $config;
+        $this->metadata_repository = $metadata_repository;
     }
 
     /**
@@ -79,17 +87,13 @@ class ConfigFormBuilder extends AbstractFormBuilder
             $this->config->getTitle() ?? ''
         );
 
-        $inputs[IConfig::CNF_METADATA_SET] = $this->fields->tag(
+        $fields_as_array = $this->metadata_repository->getFieldsAsArray();
+        $inputs[IConfig::CNF_METADATA_SET] = $this->fields->multiSelect(
             $this->translator->txt(self::INPUT_METADATA_SET),
-            [], // all values are user-generated
-            $this->translator->txt(self::INPUT_METADATA_SET_INFO)
-        )->withAdditionalOnLoadCode(
-            $this->getAjaxMetadataClosure()
-        )->withAdditionalTransformation(
-            $this->getNotEmptyValidationConstraint()
+            $fields_as_array
         )->withValue(
-            array_map('strval', $this->config->getMetadataSet())
-        )->withRequired(true);
+            array_intersect($this->config->getMetadataSet(), array_keys($fields_as_array))
+        );
 
         $inputs[IConfig::CNF_VISIBLE_TYPES] = $this->fields->multiSelect(
             $this->translator->txt(self::INPUT_VISIBLE_TYPES),
