@@ -37,6 +37,11 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
         $config = $repository->config()->get();
         $objects = $repository->getJoinedObjects();
 
+        // sort objects by title, in a future version we could offer a configuration option for sorting
+        usort($objects, static function ($a, $b) {
+            return strcasecmp($a['title'], $b['title']);
+        });
+
         // the parameter must be saved in case other commands
         // are executed on the dashboard. Otherwise, the filters
         // would reset.
