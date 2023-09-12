@@ -103,12 +103,23 @@ class ConfigFormBuilder extends AbstractFormBuilder
             $this->config->getVisibleObjectTypes()
         );
 
-        $inputs[IConfig::CNF_DEFAULT_FILTER] = $this->fields->text(
+        /*$inputs[IConfig::CNF_DEFAULT_FILTER] = $this->fields->text(
             $this->translator->txt(self::INPUT_DEFAULT_FILTER),
             $this->translator->txt(self::INPUT_DEFAULT_FILTER . '_byline')
         )->withValue(
             $this->config->getDefaultFilter() ?? ''
+        );*/
+        $inputs[IConfig::CNF_DEFAULT_FILTER] = $this->fields->select(
+            $this->translator->txt(self::INPUT_DEFAULT_FILTER),
+            [
+                \ilSrDashboardMode::MODE_ALL => $this->translator->txt('all'),
+                \ilSrDashboardMode::MODE_FIRST => $this->translator->txt('first')
+            ],
+            $this->translator->txt(self::INPUT_DEFAULT_FILTER . '_byline')
+        )->withValue(
+            $this->config->getDefaultFilter() ?? ''
         );
+
 
         $inputs[IConfig::CNF_STORE_ACTIVE_FILTER_IN_SESSION] = $this->fields->checkbox(
             $this->translator->txt(self::INPUT_STORE_ACTIVE_FILTER_IN_SESSION),

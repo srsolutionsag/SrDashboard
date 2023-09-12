@@ -25,6 +25,7 @@ status_online#:#Online
 status_offline#:#Offline
 
 all#:#Alle
+first#:#Erstes Element
 undefined#:#Unkategorisiert
 
 crs#:#Kurse

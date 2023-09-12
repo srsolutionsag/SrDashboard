@@ -19,12 +19,13 @@ use srag\Plugins\SrDashboard\Dashboard\Hasher;
 class ilSrDashboardMode implements IDashboardMode
 {
     use Hasher;
-    
+
     public const QUERY_PARAM_SHOW_BY = 'show';
     public const QUERY_PARAM_SHOW_CMD = 'jumpToSelectedItems';
 
-    protected const MODE_ALL = 'all';
-    protected const MODE_UNDEFINED = 'undefined';
+    public const MODE_ALL = 'all';
+    public const MODE_FIRST = 'first';
+    public const MODE_UNDEFINED = 'undefined';
 
     /**
      * @var ServerRequestInterface
@@ -92,7 +93,7 @@ class ilSrDashboardMode implements IDashboardMode
         $this->ctrl = $ctrl;
         $this->field_values = $adv_field_values;
     }
-    
+
     /**
      * @return void
      */
@@ -104,14 +105,14 @@ class ilSrDashboardMode implements IDashboardMode
             preg_match($regex, $m2->getValue(), $second_matches);
             $first_value = $first_matches['sorting'] ?? null;
             $second_value = $second_matches['sorting'] ?? null;
-            
+
             return strnatcasecmp(
-                    $first_value . $m1->getValue(),
-                    $second_value . $m2->getValue()
-                ) * -1; // remove * -1 to flip
+                $first_value . $m1->getValue(),
+                $second_value . $m2->getValue()
+            ) * -1; // remove * -1 to flip
         });
     }
-    
+
     /**
      * @return Mode
      */
@@ -124,13 +125,13 @@ class ilSrDashboardMode implements IDashboardMode
         // which are translated in this case.
         switch ($active_mode) {
             case self::MODE_ALL:
-                $active_mode =  $this->translator->txt(self::MODE_ALL);
+                $active_mode = $this->translator->txt(self::MODE_ALL);
                 break;
             case self::MODE_UNDEFINED:
                 $active_mode = $this->getUndefinedLabel();
                 break;
         }
-        
+
         return $this->view_controls->mode(
             iterator_to_array($this->getModes()),
             ''
@@ -178,9 +179,9 @@ class ilSrDashboardMode implements IDashboardMode
     protected function getModes() : Generator
     {
         yield "{$this->translator->txt(self::MODE_ALL)}" => "{$this->getModeTarget(self::MODE_ALL)}";
-        
+
         $this->sortFieldValues();
-    
+
         foreach ($this->field_values as $field_value) {
             $value = $field_value->getValue();
             // NOTE that duplicate field-names will simply be overwritten.
@@ -217,10 +218,8 @@ class ilSrDashboardMode implements IDashboardMode
     {
         $query_param = $this->request->getQueryParams()[self::QUERY_PARAM_SHOW_BY] ?? null;
 
-        if($this->config->storeActiveFilterInSession())
-        {
-            if($query_param !== null)
-            {
+        if ($this->config->storeActiveFilterInSession()) {
+            if ($query_param !== null) {
                 ilSession::set(
                     self::QUERY_PARAM_SHOW_BY,
                     $query_param
@@ -231,10 +230,17 @@ class ilSrDashboardMode implements IDashboardMode
         }
 
         $query_param = $query_param !== null ? $this->unhash($query_param) : null;
-        
+
+        $default_filter = $this->config->getDefaultFilter();
+
+        // if the default filter is set to 'first', we will use the first field value as default.
+        if ($default_filter === self::MODE_FIRST) {
+            $default_filter = isset($this->field_values[0]) ? $this->field_values[0]->getValue() : null;
+        }
+
         return
             $query_param ??
-            $this->config->getDefaultFilter() ??
+            $default_filter ??
             self::MODE_ALL
         ;
     }
