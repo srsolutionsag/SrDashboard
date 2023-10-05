@@ -13,8 +13,25 @@ use srag\Plugins\SrDashboard\ITranslator;
  */
 class ilSrDashboardPlugin extends ilUserInterfaceHookPlugin implements ITranslator
 {
-    use SingletonTrait;
-
+    private static ?ilSrDashboardPlugin $instance = null;
+    
+    public static function getInstance() : self
+    {
+        if (!self::$instance instanceof self) {
+            global $DIC;
+            // ILIAS 8
+            if (isset($DIC['component.factory']) && $DIC['component.factory'] instanceof ilComponentFactory) {
+                $component_factory = $DIC['component.factory'];
+                self::$instance = $component_factory->getPlugin('srdashboard');
+            } // ILIAS 7
+            else {
+                self::$instance = new self();
+            }
+        }
+        
+        return self::$instance;
+    }
+    
     /**
      * @return string
      */
@@ -23,7 +40,7 @@ class ilSrDashboardPlugin extends ilUserInterfaceHookPlugin implements ITranslat
         return 'SrDashboard';
     }
     
-    protected function afterUninstall()
+    protected function afterUninstall() : void
     {
         global $DIC;
         $DIC->database()->dropTable('srdashboard_config', false);
