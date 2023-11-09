@@ -35,6 +35,6 @@ trait SingletonTrait
         parent::__construct();
     }
 
-    protected function __wakeup() {}
-    protected function __clone() {}
+    public function __wakeup() {}
+    public function __clone() {}
 }
