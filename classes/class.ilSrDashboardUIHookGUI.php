@@ -13,19 +13,15 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
     protected const MAIN_COMP = 'Services/Dashboard';
     protected const MAIN_PART = 'center_column';
 
-
-    /**
-     * @param string $a_comp
-     * @param string $a_part
-     * @param array $a_par
-     * @return array
-     */
-    public function getHTML($a_comp, $a_part, $a_par = []) : array
-    {
+    public function getHTML(
+        string $a_comp,
+        string $a_part,
+        array $a_par = array()
+    ): array {
         global $DIC;
 
         if (self::MAIN_COMP !== $a_comp || self::MAIN_PART !== $a_part) {
-            return [];
+            return $this->keep();
         }
 
         $repository = new ilSrDashboardRepository(
@@ -92,11 +88,7 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
         );
     }
 
-    /**
-     * @param string $html
-     * @return array
-     */
-    protected function replace(string $html) : array
+    protected function replace(string $html): array
     {
         return [
             'mode' => self::REPLACE,
@@ -104,7 +96,14 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
         ];
     }
 
-    private function prependCoreFavorites(string $content) : string
+    protected function keep(): array
+    {
+        return [
+            'mode' => self::KEEP
+        ];
+    }
+
+    private function prependCoreFavorites(string $content): string
     {
         $block = new ilPDSelectedItemsBlockGUI();
 
