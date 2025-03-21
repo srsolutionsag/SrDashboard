@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -28,7 +30,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
     /**
      * @inheritdoc
      */
-    public function get() : IConfig
+    public function get(): IConfig
     {
         $query = "SELECT identifier, configuration FROM srdashboard_config;";
 
@@ -86,7 +88,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
      *
      * @inheritdoc
      */
-    public function store(IConfig $config) : IConfig
+    public function store(IConfig $config): IConfig
     {
         $this->updateSingleConfig(IConfig::CNF_TITLE, $config->getTitle());
         $this->updateSingleConfig(IConfig::CNF_DEFAULT_FILTER, $config->getDefaultFilter());
@@ -103,7 +105,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
     /**
      * @inheritdoc
      */
-    public function reset(IConfig $config) : IConfig
+    public function reset(IConfig $config): IConfig
     {
         $empty_config = $this->empty();
         if ($this->store($empty_config)) {
@@ -117,7 +119,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
      * @param string $identifier
      * @param string|array  $configuration
      */
-    protected function updateSingleConfig(string $identifier, $configuration) : void
+    protected function updateSingleConfig(string $identifier, $configuration): void
     {
         $query = "UPDATE srdashboard_config SET configuration = %s WHERE identifier = %s;";
 
@@ -141,7 +143,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
      * @param bool   $is_int
      * @return array
      */
-    protected function stringToArray(string $string, bool $is_int = false) : array
+    protected function stringToArray(string $string, bool $is_int = false): array
     {
         if (empty($string)) {
             return [];
@@ -160,7 +162,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
      * @param array $array
      * @return string
      */
-    protected function arrayToString(array $array) : string
+    protected function arrayToString(array $array): string
     {
         if (empty($array)) {
             return '';
@@ -172,7 +174,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
     /**
      * @return IConfig
      */
-    protected function empty() : IConfig
+    protected function empty(): IConfig
     {
         return new Config([], [], null, false, null);
     }

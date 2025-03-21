@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2021 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -17,7 +19,7 @@ trait SingletonTrait
     /**
      * @return self
      */
-    public static function getInstance() : self
+    public static function getInstance(): self
     {
         if (!isset(self::$singleton_instance)) {
             self::$singleton_instance = new self();
@@ -35,6 +37,10 @@ trait SingletonTrait
         parent::__construct();
     }
 
-    protected function __wakeup() {}
-    protected function __clone() {}
+    protected function __wakeup()
+    {
+    }
+    protected function __clone()
+    {
+    }
 }

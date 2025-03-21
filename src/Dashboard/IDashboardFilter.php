@@ -14,5 +14,5 @@ interface IDashboardFilter extends IObjectFilterAware
     /**
      * @return Filter
      */
-    public function getFilter() : Filter;
+    public function getFilter(): Filter;
 }

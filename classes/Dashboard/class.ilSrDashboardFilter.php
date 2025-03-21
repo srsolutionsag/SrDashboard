@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -81,7 +83,7 @@ class ilSrDashboardFilter implements IDashboardFilter
     /**
      * @return Filter
      */
-    public function getFilter() : Filter
+    public function getFilter(): Filter
     {
         return $this->ui_wrapper->filter()->standard(
             self::class,
@@ -94,7 +96,7 @@ class ilSrDashboardFilter implements IDashboardFilter
     /**
      * @inheritDoc
      */
-    public function filter(array $objects) : array
+    public function filter(array $objects): array
     {
         $data = $this->getSubmittedData();
 
@@ -132,7 +134,7 @@ class ilSrDashboardFilter implements IDashboardFilter
     /**
      * @return FilterInput[]
      */
-    protected function getFilterInputs() : array
+    protected function getFilterInputs(): array
     {
         return [
             self::FILTER_INPUT_TITLE => $this->field_factory->text(
@@ -152,7 +154,7 @@ class ilSrDashboardFilter implements IDashboardFilter
     /**
      * @return bool[]
      */
-    protected function getFilterInputsVisibility() : array
+    protected function getFilterInputsVisibility(): array
     {
         return [true, true];
     }
@@ -160,7 +162,7 @@ class ilSrDashboardFilter implements IDashboardFilter
     /**
      * @return array|null
      */
-    protected function getSubmittedData() : ?array
+    protected function getSubmittedData(): ?array
     {
         /** @var $filter Standard */
         $filter = $this->getFilter();

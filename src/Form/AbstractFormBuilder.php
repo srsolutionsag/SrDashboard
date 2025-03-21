@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -68,10 +70,10 @@ abstract class AbstractFormBuilder implements IFormBuilder
     /**
      * @return Constraint
      */
-    protected function getRefIdValidationConstraint() : Constraint
+    protected function getRefIdValidationConstraint(): Constraint
     {
         return $this->refinery->custom()->constraint(
-            static function(int $ref_id) : ?int {
+            static function (int $ref_id): ?int {
                 return (ilObject2::_exists($ref_id, true)) ? $ref_id : null;
             },
             $this->translator->txt(self::MSG_INVALID_REF_ID)

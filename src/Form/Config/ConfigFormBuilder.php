@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -78,7 +80,7 @@ class ConfigFormBuilder extends AbstractFormBuilder
     /**
      * @inheritDoc
      */
-    public function getForm() : UIForm
+    public function getForm(): UIForm
     {
         $inputs[IConfig::CNF_TITLE] = $this->fields->text(
             $this->translator->txt(self::INPUT_TITLE),
@@ -116,7 +118,8 @@ class ConfigFormBuilder extends AbstractFormBuilder
             )->withRequired(true)
             ->withValue(
                 array_key_exists(
-                    $configured_default_filter, $selectable_defaults
+                    $configured_default_filter,
+                    $selectable_defaults
                 )
                     ? $configured_default_filter
                     : \ilSrDashboardMode::MODE_ALL
@@ -164,10 +167,10 @@ class ConfigFormBuilder extends AbstractFormBuilder
      *
      * @return Constraint
      */
-    protected function getNotEmptyValidationConstraint() : Constraint
+    protected function getNotEmptyValidationConstraint(): Constraint
     {
         return $this->refinery->custom()->constraint(
-            static function ($data) : bool {
+            static function ($data): bool {
                 return !empty($data);
             },
             $this->translator->txt(self::MSG_EMPTY_VALUE)
@@ -177,7 +180,7 @@ class ConfigFormBuilder extends AbstractFormBuilder
     /**
      * @return string[]
      */
-    protected function getObjectTypeOptions() : array
+    protected function getObjectTypeOptions(): array
     {
         return [
             'crs' => $this->translator->txt('crs'),
@@ -193,17 +196,17 @@ class ConfigFormBuilder extends AbstractFormBuilder
      *
      * @return Closure
      */
-    protected function getAjaxMetadataClosure() : Closure
+    protected function getAjaxMetadataClosure(): Closure
     {
         // ILIAS 6 does not yet use the tagify library and without
         // it the ajax source cannot be implemented.
         if (version_compare(ILIAS_VERSION_NUMERIC, '7.0', '<')) {
-            return static function ($id) : string {
+            return static function ($id): string {
                 return '';
             };
         }
 
-        return function ($id) : string {
+        return function ($id): string {
             return "
                 var {$id}_requests = [];
                 let searchMetadata = async function (event) {

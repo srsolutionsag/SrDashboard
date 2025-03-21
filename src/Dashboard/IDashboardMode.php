@@ -14,5 +14,5 @@ interface IDashboardMode extends IObjectFilterAware
     /**
      * @return Mode
      */
-    public function getMode() : Mode;
+    public function getMode(): Mode;
 }

@@ -13,5 +13,5 @@ interface IObjectFilterAware
      * @param array<int, array<string, mixed>> $objects
      * @return array<int, array<string, mixed>>
      */
-    public function filter(array $objects) : array;
+    public function filter(array $objects): array;
 }

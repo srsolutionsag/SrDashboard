@@ -15,15 +15,15 @@ interface IRepository
     /**
      * @return IConfigRepository
      */
-    public function config() : IConfigRepository;
+    public function config(): IConfigRepository;
 
     /**
      * @return IMetadataRepository
      */
-    public function metadata() : IMetadataRepository;
+    public function metadata(): IMetadataRepository;
 
     /**
      * @return array<int, array<string, mixed>>
      */
-    public function getJoinedObjects() : array;
+    public function getJoinedObjects(): array;
 }

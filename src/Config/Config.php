@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -82,7 +84,7 @@ class Config implements IConfig
     /**
      * @inheritdoc
      */
-    public function getTitle() : ?string
+    public function getTitle(): ?string
     {
         return $this->title;
     }
@@ -90,7 +92,7 @@ class Config implements IConfig
     /**
      * @inheritdoc
      */
-    public function setTitle(?string $title) : IConfig
+    public function setTitle(?string $title): IConfig
     {
         $this->title = $title;
         return $this;
@@ -99,7 +101,7 @@ class Config implements IConfig
     /**
      * @inheritdoc
      */
-    public function getMetadataSet() : array
+    public function getMetadataSet(): array
     {
         return $this->metadata_set;
     }
@@ -107,7 +109,7 @@ class Config implements IConfig
     /**
      * @inheritdoc
      */
-    public function setMetadataSet(array $set) : IConfig
+    public function setMetadataSet(array $set): IConfig
     {
         $this->metadata_set = $set;
         return $this;
@@ -116,7 +118,7 @@ class Config implements IConfig
     /**
      * @inheritDoc
      */
-    public function getDefaultFilter() : ?string
+    public function getDefaultFilter(): ?string
     {
         return $this->default_filter;
     }
@@ -124,18 +126,18 @@ class Config implements IConfig
     /**
      * @inheritDoc
      */
-    public function setDefaultFilter(?string $filter) : IConfig
+    public function setDefaultFilter(?string $filter): IConfig
     {
         $this->default_filter = $filter;
         return $this;
     }
 
-    public function storeActiveFilterInSession() : bool
+    public function storeActiveFilterInSession(): bool
     {
         return $this->store_active_filter_in_session;
     }
 
-    public function setStoreActiveFilterInSession(bool $store_active_filter_in_session) : IConfig
+    public function setStoreActiveFilterInSession(bool $store_active_filter_in_session): IConfig
     {
         $this->store_active_filter_in_session = $store_active_filter_in_session;
         return $this;
@@ -144,7 +146,7 @@ class Config implements IConfig
     /**
      * @inheritDoc
      */
-    public function getVisibleObjectTypes() : array
+    public function getVisibleObjectTypes(): array
     {
         return $this->visible_obj_types;
     }
@@ -152,41 +154,41 @@ class Config implements IConfig
     /**
      * @inheritDoc
      */
-    public function setVisibleObjectTypes(array $types) : IConfig
+    public function setVisibleObjectTypes(array $types): IConfig
     {
         $this->visible_obj_types = $types;
         return $this;
     }
 
-    public function getUncategorisedLabel() : ?string
+    public function getUncategorisedLabel(): ?string
     {
         return $this->uncategorised_label;
     }
 
-    public function setUncategorisedLabel(?string $label) : IConfig
+    public function setUncategorisedLabel(?string $label): IConfig
     {
         $this->uncategorised_label = $label;
         return $this;
     }
 
-    public function isFilterCaseSensitive() : bool
+    public function isFilterCaseSensitive(): bool
     {
         return $this->is_filter_case_sensitive;
     }
 
-    public function setFilterCaseSensitive(bool $is_case_sensitive) : IConfig
+    public function setFilterCaseSensitive(bool $is_case_sensitive): IConfig
     {
         $this->is_filter_case_sensitive = $is_case_sensitive;
         return $this;
     }
 
-    public function setShowFavoritesMode(int $mode) : IConfig
+    public function setShowFavoritesMode(int $mode): IConfig
     {
         $this->show_favorites_mode = $mode;
         return $this;
     }
 
-    public function getShowFavoritesMode() : int
+    public function getShowFavoritesMode(): int
     {
         return $this->show_favorites_mode;
     }

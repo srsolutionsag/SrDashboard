@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -14,8 +16,8 @@ use srag\Plugins\SrDashboard\ITranslator;
 class ilSrDashboardPlugin extends ilUserInterfaceHookPlugin implements ITranslator
 {
     private static ?ilSrDashboardPlugin $instance = null;
-    
-    public static function getInstance() : self
+
+    public static function getInstance(): self
     {
         if (!self::$instance instanceof self) {
             global $DIC;
@@ -28,22 +30,22 @@ class ilSrDashboardPlugin extends ilUserInterfaceHookPlugin implements ITranslat
                 self::$instance = new self();
             }
         }
-        
+
         return self::$instance;
     }
-    
+
     /**
      * @return string
      */
-    public function getPluginName() : string
+    public function getPluginName(): string
     {
         return 'SrDashboard';
     }
-    
-    protected function afterUninstall() : void
+
+    protected function afterUninstall(): void
     {
         global $DIC;
         $DIC->database()->dropTable('srdashboard_config', false);
     }
-    
+
 }

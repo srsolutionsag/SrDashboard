@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -92,7 +94,7 @@ class ilSrDashboardPanel implements IDashboardPanel
     /**
      * @return Panel
      */
-    public function getPanel() : Panel
+    public function getPanel(): Panel
     {
         $panel_content = array_merge([
             $this->mode->getMode(),
@@ -108,7 +110,7 @@ class ilSrDashboardPanel implements IDashboardPanel
     /**
      * @return ListItem[]
      */
-    protected function getListItems() : array
+    protected function getListItems(): array
     {
         $list_items = [];
         foreach ($this->objects as $object_data) {
@@ -134,7 +136,7 @@ class ilSrDashboardPanel implements IDashboardPanel
      * @param string $type
      * @return ilObjectListGUI
      */
-    protected function getListGUIByType(string $type) : ilObjectListGUI
+    protected function getListGUIByType(string $type): ilObjectListGUI
     {
         if (isset(self::$list_gui_cache[$type])) {
             return self::$list_gui_cache[$type];

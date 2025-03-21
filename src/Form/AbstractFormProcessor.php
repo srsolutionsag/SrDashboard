@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -29,7 +31,7 @@ abstract class AbstractFormProcessor implements IFormProcessor
     /**
      * @inheritDoc
      */
-    public function processForm() : bool
+    public function processForm(): bool
     {
         $data = $this->form->getData();
         if (null !== $data && $this->isValid($data)) {
@@ -43,7 +45,7 @@ abstract class AbstractFormProcessor implements IFormProcessor
     /**
      * @inheritDoc
      */
-    public function getProcessedForm() : UIForm
+    public function getProcessedForm(): UIForm
     {
         return $this->form;
     }
@@ -54,7 +56,7 @@ abstract class AbstractFormProcessor implements IFormProcessor
      * @param array $post_data
      * @return bool
      */
-    abstract protected function isValid(array $post_data) : bool;
+    abstract protected function isValid(array $post_data): bool;
 
     /**
      * This method MUST process the provided POST-data.
@@ -64,5 +66,5 @@ abstract class AbstractFormProcessor implements IFormProcessor
      *
      * @param array $post_data
      */
-    abstract protected function processData(array $post_data) : void;
+    abstract protected function processData(array $post_data): void;
 }

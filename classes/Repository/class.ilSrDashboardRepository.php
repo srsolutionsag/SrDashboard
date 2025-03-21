@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -46,7 +48,7 @@ class ilSrDashboardRepository implements IRepository
     /**
      * @inheritDoc
      */
-    public function config() : IConfigRepository
+    public function config(): IConfigRepository
     {
         return $this->config_repository;
     }
@@ -54,7 +56,7 @@ class ilSrDashboardRepository implements IRepository
     /**
      * @inheritDoc
      */
-    public function metadata() : IMetadataRepository
+    public function metadata(): IMetadataRepository
     {
         return $this->metadata_repository;
     }
@@ -62,7 +64,7 @@ class ilSrDashboardRepository implements IRepository
     /**
      * @inheritdoc
      */
-    public function getJoinedObjects() : array
+    public function getJoinedObjects(): array
     {
         return $this->provider->getItems(
             $this->config()->get()->getVisibleObjectTypes()

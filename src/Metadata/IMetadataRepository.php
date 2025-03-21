@@ -15,22 +15,22 @@ interface IMetadataRepository
      * @param string $term
      * @return ilAdvancedMDRecord[]
      */
-    public function getRecordsByTerm(string $term) : array;
+    public function getRecordsByTerm(string $term): array;
 
     /**
      * @param array $objects
      * @return MetadataValueWrapper[]
      */
-    public function getPossibleFieldValues(array $objects) : array;
+    public function getPossibleFieldValues(array $objects): array;
 
     /**
      * @param int $obj_id
      * @return MetadataValueWrapper[]
      */
-    public function getFieldValuesByObject(int $obj_id) : array;
+    public function getFieldValuesByObject(int $obj_id): array;
 
     /**
      * @return <int Field-ID, string Title>
      */
-    public function getFieldsAsArray() : array;
+    public function getFieldsAsArray(): array;
 }

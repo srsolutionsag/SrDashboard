@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -39,7 +41,7 @@ class MetadataValueWrapper
     /**
      * @return int
      */
-    public function getRecordId() : int
+    public function getRecordId(): int
     {
         return $this->record_id;
     }
@@ -47,7 +49,7 @@ class MetadataValueWrapper
     /**
      * @return int
      */
-    public function getFieldId() : int
+    public function getFieldId(): int
     {
         return $this->field_id;
     }

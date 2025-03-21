@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -97,7 +99,7 @@ class ilSrDashboardMode implements IDashboardMode
     /**
      * @return void
      */
-    private function sortFieldValues() : void
+    private function sortFieldValues(): void
     {
         $regex = '/[\D]+(?<sorting>[\d]+)/';
         usort($this->field_values, function (MetadataValueWrapper $m1, MetadataValueWrapper $m2) use ($regex) {
@@ -116,7 +118,7 @@ class ilSrDashboardMode implements IDashboardMode
     /**
      * @return Mode
      */
-    public function getMode() : Mode
+    public function getMode(): Mode
     {
         $active_mode = $this->getActiveMode();
 
@@ -141,7 +143,7 @@ class ilSrDashboardMode implements IDashboardMode
     /**
      * @inheritDoc
      */
-    public function filter(array $objects) : array
+    public function filter(array $objects): array
     {
         $active_mode = $this->getActiveMode();
 
@@ -176,7 +178,7 @@ class ilSrDashboardMode implements IDashboardMode
     /**
      * @return Generator
      */
-    protected function getModes() : Generator
+    protected function getModes(): Generator
     {
         yield "{$this->translator->txt(self::MODE_ALL)}" => "{$this->getModeTarget(self::MODE_ALL)}";
 
@@ -197,7 +199,7 @@ class ilSrDashboardMode implements IDashboardMode
      * @param string $filter
      * @return string
      */
-    protected function getModeTarget(string $filter) : string
+    protected function getModeTarget(string $filter): string
     {
         $this->ctrl->setParameterByClass(
             ilDashboardGUI::class,
@@ -214,7 +216,7 @@ class ilSrDashboardMode implements IDashboardMode
     /**
      * @return string
      */
-    protected function getActiveMode() : string
+    protected function getActiveMode(): string
     {
         $query_param = $this->request->getQueryParams()[self::QUERY_PARAM_SHOW_BY] ?? null;
 
@@ -250,13 +252,13 @@ class ilSrDashboardMode implements IDashboardMode
      *
      * @return string
      */
-    protected function getUndefinedLabel() : string
+    protected function getUndefinedLabel(): string
     {
         // use empty-check instead of null-coalescing operator because
         // default value after installation will be '' in the database.
         return (empty(($configured_label = $this->config->getUncategorisedLabel()))) ?
             $this->translator->txt(self::MODE_UNDEFINED) :
             $configured_label
-            ;
+        ;
     }
 }

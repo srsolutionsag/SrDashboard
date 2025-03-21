@@ -14,5 +14,5 @@ interface IDashboardPanel
     /**
      * @return Panel
      */
-    public function getPanel() : Panel;
+    public function getPanel(): Panel;
 }

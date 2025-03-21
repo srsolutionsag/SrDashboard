@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -35,7 +37,7 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
     /**
      * @inheritdoc
      */
-    public function getRecordsByTerm(string $term) : array
+    public function getRecordsByTerm(string $term): array
     {
         $query = "
             SELECT DISTINCT(vals.field_id) as value, field.title as display, field.title as searchBy 
@@ -60,7 +62,7 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
     /**
      * @inheritdoc
      */
-    public function getPossibleFieldValues(array $objects) : array
+    public function getPossibleFieldValues(array $objects): array
     {
         $metadata = [];
         foreach ($objects as $object) {
@@ -75,7 +77,7 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
     /**
      * @inheritDoc
      */
-    public function getFieldValuesByObject(int $obj_id) : array
+    public function getFieldValuesByObject(int $obj_id): array
     {
         $metadata_set = $this->config->getMetadataSet();
         $value_wrappers = [];
@@ -110,7 +112,7 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
         return $value_wrappers;
     }
 
-    public function getFieldsAsArray() : array
+    public function getFieldsAsArray(): array
     {
         $query = "
             SELECT

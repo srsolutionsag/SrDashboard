@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -38,7 +40,7 @@ class ConfigFormProcessor extends AbstractFormProcessor
     /**
      * @inheritDoc
      */
-    protected function isValid(array $post_data) : bool
+    protected function isValid(array $post_data): bool
     {
         return !empty($post_data[IConfig::CNF_METADATA_SET]);
     }
@@ -46,7 +48,7 @@ class ConfigFormProcessor extends AbstractFormProcessor
     /**
      * @inheritDoc
      */
-    protected function processData(array $post_data) : void
+    protected function processData(array $post_data): void
     {
         $this->repository->store(
             new Config(

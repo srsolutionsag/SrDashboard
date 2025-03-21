@@ -11,12 +11,12 @@ use ILIAS\UI\Component\Input\Container\Filter\Filter;
  */
 trait Hasher
 {
-    public function hash(string $data) : string
+    public function hash(string $data): string
     {
         return bin2hex($data);
     }
-    
-    public function unhash(string $hashed_data) : string
+
+    public function unhash(string $hashed_data): string
     {
         return hex2bin($hashed_data);
     }

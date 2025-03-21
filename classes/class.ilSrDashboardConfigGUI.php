@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 require_once __DIR__ . '/../vendor/autoload.php';
@@ -84,7 +86,7 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
     /**
      * @param string $cmd
      */
-    public function performCommand($cmd) : void
+    public function performCommand($cmd): void
     {
         $this->initFormBuilder();
 
@@ -103,7 +105,7 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
     /**
      * Displays the configuration form on the current page.
      */
-    protected function configure() : void
+    protected function configure(): void
     {
         $this->ui->mainTemplate()->setContent(
             $this->ui->renderer()->render(
@@ -116,7 +118,7 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
      * Processes the configuration form submissions, displays the form
      * with errors on the same page or redirects to index on success.
      */
-    protected function save() : void
+    protected function save(): void
     {
         $processor = new ConfigFormProcessor(
             $this->repository->config(),
@@ -150,7 +152,7 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
      *
      * @throws ResponseSendingException
      */
-    protected function searchMetadata() : void
+    protected function searchMetadata(): void
     {
         $body = $this->request->getQueryParams();
         $term = $body['term'] ?? '';
@@ -172,7 +174,7 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
      * This is trash, but it cannot be done in the constructor because
      * the query parameters are not set until executeCommand().
      */
-    protected function initFormBuilder() : void
+    protected function initFormBuilder(): void
     {
         global $DIC;
         $this->form_builder = new ConfigFormBuilder(
@@ -190,7 +192,7 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
     /**
      * @return string
      */
-    protected function getAjaxSource() : string
+    protected function getAjaxSource(): string
     {
         return $this->ctrl->getLinkTargetByClass(
             self::class,
@@ -203,7 +205,7 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
     /**
      * @return string
      */
-    protected function getFormAction() : string
+    protected function getFormAction(): string
     {
         return $this->ctrl->getFormActionByClass(
             self::class,

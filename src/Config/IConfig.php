@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
 
@@ -52,67 +54,67 @@ interface IConfig
     /**
      * @return string|null
      */
-    public function getTitle() : ?string;
+    public function getTitle(): ?string;
 
     /**
      * @param string|null $title
      * @return IConfig
      */
-    public function setTitle(?string $title) : IConfig;
+    public function setTitle(?string $title): IConfig;
 
     /**
      * @return int[]
      */
-    public function getMetadataSet() : array;
+    public function getMetadataSet(): array;
 
     /**
      * @param int[] $set
      * @return IConfig
      */
-    public function setMetadataSet(array $set) : IConfig;
+    public function setMetadataSet(array $set): IConfig;
 
     /**
      * @return string|null
      */
-    public function getDefaultFilter() : ?string;
+    public function getDefaultFilter(): ?string;
 
     /**
      * @param string|null $filter
      * @return IConfig
      */
-    public function setDefaultFilter(?string $filter) : IConfig;
+    public function setDefaultFilter(?string $filter): IConfig;
 
     /**
      * @return bool
      */
-    public function storeActiveFilterInSession() : bool;
+    public function storeActiveFilterInSession(): bool;
 
     /**
      * @param bool $store_active_filter_in_session
      * @return IConfig
      */
-    public function setStoreActiveFilterInSession(bool $store_active_filter_in_session) : IConfig;
+    public function setStoreActiveFilterInSession(bool $store_active_filter_in_session): IConfig;
 
     /**
      * @return array
      */
-    public function getVisibleObjectTypes() : array;
+    public function getVisibleObjectTypes(): array;
 
     /**
      * @param array $types
      * @return IConfig
      */
-    public function setVisibleObjectTypes(array $types) : IConfig;
+    public function setVisibleObjectTypes(array $types): IConfig;
 
-    public function getUncategorisedLabel() : ?string;
+    public function getUncategorisedLabel(): ?string;
 
-    public function setUncategorisedLabel(?string $label) : IConfig;
+    public function setUncategorisedLabel(?string $label): IConfig;
 
-    public function isFilterCaseSensitive() : bool;
+    public function isFilterCaseSensitive(): bool;
 
-    public function setFilterCaseSensitive(bool $is_case_sensitive) : IConfig;
+    public function setFilterCaseSensitive(bool $is_case_sensitive): IConfig;
 
-    public function setShowFavoritesMode(int $mode) : IConfig;
+    public function setShowFavoritesMode(int $mode): IConfig;
 
-    public function getShowFavoritesMode() : int;
+    public function getShowFavoritesMode(): int;
 }
