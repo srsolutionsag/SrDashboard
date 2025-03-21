@@ -1,15 +1,19 @@
 <?php
 
-declare(strict_types=1);
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+declare(strict_types=1);
 
 use srag\Plugins\SrDashboard\Dashboard\IDashboardFilter;
 use srag\Plugins\SrDashboard\ITranslator;
 use ILIAS\UI\Component\Input\Container\Filter\Filter;
 use ILIAS\UI\Component\Input\Field\Factory as FieldFactory;
-use ILIAS\UI\Component\Input\Field\FilterInput;
-use ILIAS\UI\Component\Input\Container\Filter\Standard;
 use srag\Plugins\SrDashboard\Config\IConfig;
 
 /**
@@ -26,63 +30,16 @@ class ilSrDashboardFilter implements IDashboardFilter
     protected const STATUS_ONLINE = 'status_online';
     protected const STATUS_OFFLINE = 'status_offline';
 
-    /**
-     * @var ilUIService
-     */
-    protected $ui_wrapper;
-
-    /**
-     * @var FieldFactory
-     */
-    protected $field_factory;
-
-    /**
-     * @var ITranslator
-     */
-    protected $translator;
-
-    /**
-     * @var IConfig
-     */
-    protected $config;
-
-    /**
-     * @var ilCtrl
-     */
-    protected $ctrl;
-
-    /**
-     * @var string
-     */
-    protected $base_action;
-
-    /**
-     * @param ilUIService  $ui_wrapper
-     * @param FieldFactory $field_factory
-     * @param ilCtrl       $ctrl
-     * @param ITranslator  $translator
-     * @param IConfig      $config
-     * @param string       $base_action
-     */
     public function __construct(
-        ilUIService $ui_wrapper,
-        FieldFactory $field_factory,
-        ilCtrl $ctrl,
-        ITranslator $translator,
-        IConfig $config,
-        string $base_action
+        protected \ilUIService $ui_wrapper,
+        protected FieldFactory $field_factory,
+        protected \ilCtrl $ctrl,
+        protected ITranslator $translator,
+        protected IConfig $config,
+        protected string $base_action
     ) {
-        $this->ui_wrapper = $ui_wrapper;
-        $this->field_factory = $field_factory;
-        $this->translator = $translator;
-        $this->ctrl = $ctrl;
-        $this->config = $config;
-        $this->base_action = $base_action;
     }
 
-    /**
-     * @return Filter
-     */
     public function getFilter(): Filter
     {
         return $this->ui_wrapper->filter()->standard(
@@ -93,9 +50,6 @@ class ilSrDashboardFilter implements IDashboardFilter
         );
     }
 
-    /**
-     * @inheritDoc
-     */
     public function filter(array $objects): array
     {
         $data = $this->getSubmittedData();
@@ -104,7 +58,7 @@ class ilSrDashboardFilter implements IDashboardFilter
             return $objects;
         }
 
-        return array_filter($objects, function (array $object) use ($data) {
+        return array_filter($objects, function (array $object) use ($data): bool {
             $keep = true;
 
             // check if the given term is contained within the object title.
@@ -112,9 +66,9 @@ class ilSrDashboardFilter implements IDashboardFilter
             if (!empty($data[self::FILTER_INPUT_TITLE])) {
                 // since v1.3.0 we can configure the case-sensitivity which must be considered here.
                 if (!$this->config->isFilterCaseSensitive()) {
-                    $keep = (false !== stripos($object['title'], $data[self::FILTER_INPUT_TITLE]));
+                    $keep = (false !== stripos((string) $object['title'], (string) $data[self::FILTER_INPUT_TITLE]));
                 } else {
-                    $keep = (false !== strpos($object['title'], $data[self::FILTER_INPUT_TITLE]));
+                    $keep = (str_contains((string) $object['title'], (string) $data[self::FILTER_INPUT_TITLE]));
                 }
             }
 
@@ -123,8 +77,7 @@ class ilSrDashboardFilter implements IDashboardFilter
                 $is_online = (!ilObject::lookupOfflineStatus($object['obj_id']));
                 $keep = (self::STATUS_ONLINE === $data[self::FILTER_INPUT_STATUS]) ?
                     ($keep && $is_online) :
-                    ($keep && !$is_online)
-                ;
+                    ($keep && !$is_online);
             }
 
             return $keep;
@@ -132,7 +85,7 @@ class ilSrDashboardFilter implements IDashboardFilter
     }
 
     /**
-     * @return FilterInput[]
+     * @return Filter[]
      */
     protected function getFilterInputs(): array
     {
@@ -169,7 +122,6 @@ class ilSrDashboardFilter implements IDashboardFilter
 
         return $this->ui_wrapper
             ->filter()
-            ->getData($filter)
-        ;
+            ->getData($filter);
     }
 }

@@ -1,8 +1,14 @@
 <?php
 
-declare(strict_types=1);
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+declare(strict_types=1);
 
 namespace srag\Plugins\SrDashboard\Form\Config;
 
@@ -15,7 +21,6 @@ use ILIAS\UI\Component\Input\Container\Form\Form as UIForm;
 use ILIAS\UI\Component\Input\Field\Factory as FieldFactory;
 use Closure;
 use ILIAS\Refinery\Constraint;
-use srag\Plugins\SrDashboard\IRepository;
 use srag\Plugins\SrDashboard\Metadata\IMetadataRepository;
 use srag\Plugins\SrDashboard\Config\Config;
 
@@ -36,20 +41,6 @@ class ConfigFormBuilder extends AbstractFormBuilder
 
     protected const INPUT_SHOW_FAVORITES_MODE = 'config_input_show_favorites_mode';
     protected const MSG_EMPTY_VALUE = 'msg_empty_value';
-    /**
-     * @var IMetadataRepository
-     */
-    protected $metadata_repository;
-
-    /**
-     * @var string
-     */
-    protected $ajax_source;
-
-    /**
-     * @var IConfig
-     */
-    protected $config;
 
     /**
      * @param ITranslator  $translator
@@ -65,16 +56,12 @@ class ConfigFormBuilder extends AbstractFormBuilder
         FormFactory $forms,
         FieldFactory $fields,
         Refinery $refinery,
-        IConfig $config,
-        IMetadataRepository $metadata_repository,
+        protected IConfig $config,
+        protected IMetadataRepository $metadata_repository,
         string $form_action,
-        string $ajax_source
+        protected string $ajax_source
     ) {
         parent::__construct($translator, $forms, $fields, $refinery, $form_action);
-
-        $this->ajax_source = $ajax_source;
-        $this->config = $config;
-        $this->metadata_repository = $metadata_repository;
     }
 
     /**
@@ -151,7 +138,8 @@ class ConfigFormBuilder extends AbstractFormBuilder
             $this->translator->txt(self::INPUT_SHOW_FAVORITES_MODE),
             $this->translator->txt(self::INPUT_SHOW_FAVORITES_MODE . '_byline')
         )->withValue(
-            $this->config->getShowFavoritesMode() === Config::FAVORITES_MODE_CORE // currently we only use OFF or CORE but we can extend that later to a specific plugin version of favorites
+            $this->config->getShowFavoritesMode(
+            ) === Config::FAVORITES_MODE_CORE // currently we only use OFF or CORE but we can extend that later to a specific plugin version of favorites
         );
 
         return $this->forms->standard(
@@ -170,9 +158,7 @@ class ConfigFormBuilder extends AbstractFormBuilder
     protected function getNotEmptyValidationConstraint(): Constraint
     {
         return $this->refinery->custom()->constraint(
-            static function ($data): bool {
-                return !empty($data);
-            },
+            static fn($data): bool => !empty($data),
             $this->translator->txt(self::MSG_EMPTY_VALUE)
         );
     }
@@ -201,13 +187,10 @@ class ConfigFormBuilder extends AbstractFormBuilder
         // ILIAS 6 does not yet use the tagify library and without
         // it the ajax source cannot be implemented.
         if (version_compare(ILIAS_VERSION_NUMERIC, '7.0', '<')) {
-            return static function ($id): string {
-                return '';
-            };
+            return static fn($id): string => '';
         }
 
-        return function ($id): string {
-            return "
+        return fn($id): string => "
                 var {$id}_requests = [];
                 let searchMetadata = async function (event) {
                     let tag = il.UI.Input.tagInput.getTagifyInstance('$id')
@@ -247,6 +230,5 @@ class ConfigFormBuilder extends AbstractFormBuilder
                     tag.on('input', searchMetadata);
                 });
             ";
-        };
     }
 }

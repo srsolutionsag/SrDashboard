@@ -1,8 +1,14 @@
 <?php
 
-declare(strict_types=1);
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+declare(strict_types=1);
 
 namespace srag\Plugins\SrDashboard\Metadata;
 
@@ -12,30 +18,12 @@ namespace srag\Plugins\SrDashboard\Metadata;
 class MetadataValueWrapper
 {
     /**
-     * @var int
-     */
-    protected $record_id;
-
-    /**
-     * @var int
-     */
-    protected $field_id;
-
-    /**
-     * @var mixed|null
-     */
-    protected $value;
-
-    /**
      * @param int        $record_id
      * @param int        $field_id
      * @param mixed|null $value
      */
-    public function __construct(int $record_id, int $field_id, $value)
+    public function __construct(protected int $record_id, protected int $field_id, protected $value)
     {
-        $this->record_id = $record_id;
-        $this->field_id = $field_id;
-        $this->value = $value;
     }
 
     /**

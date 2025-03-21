@@ -1,8 +1,14 @@
 <?php
 
-declare(strict_types=1);
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+declare(strict_types=1);
 
 use srag\Plugins\SrDashboard\Config\Config;
 
@@ -15,10 +21,11 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
     protected const MAIN_COMP = 'Services/Dashboard';
     protected const MAIN_PART = 'center_column';
 
+    #[\Override]
     public function getHTML(
         string $a_comp,
         string $a_part,
-        array $a_par = array()
+        array $a_par = []
     ): array {
         global $DIC;
 
@@ -36,9 +43,7 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
         $objects = $repository->getJoinedObjects();
 
         // sort objects by title, in a future version we could offer a configuration option for sorting
-        usort($objects, static function ($a, $b) {
-            return strcasecmp($a['title'], $b['title']);
-        });
+        usort($objects, static fn(array $a, array $b): int => strcasecmp((string) $a['title'], (string) $b['title']));
 
         // the parameter must be saved in case other commands
         // are executed on the dashboard. Otherwise, the filters

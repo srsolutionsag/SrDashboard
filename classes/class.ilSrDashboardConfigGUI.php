@@ -1,15 +1,19 @@
 <?php
 
-declare(strict_types=1);
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
-require_once __DIR__ . '/../vendor/autoload.php';
+declare(strict_types=1);
 
 use srag\Plugins\SrDashboard\Form\Config\ConfigFormProcessor;
 use srag\Plugins\SrDashboard\Form\Config\ConfigFormBuilder;
 use srag\Plugins\SrDashboard\Config\IConfigRepository;
 use srag\Plugins\SrDashboard\ICommandClass;
-use srag\Plugins\SrDashboard\ITranslator;
 use Psr\Http\Message\ServerRequestInterface;
 use ILIAS\HTTP\Response\Sender\ResponseSendingException;
 use ILIAS\Filesystem\Stream\Streams;
@@ -37,12 +41,9 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
     /**
      * @var IConfigRepository
      */
-    protected $repository;
+    protected \ilSrDashboardRepository $repository;
 
-    /**
-     * @var ITranslator
-     */
-    protected $translator;
+    protected \ilSrDashboardPlugin $translator;
 
     /**
      * @var ServerRequestInterface
@@ -90,16 +91,10 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
     {
         $this->initFormBuilder();
 
-        switch ($cmd) {
-            case self::CMD_SEARCH:
-            case self::CMD_INDEX:
-            case self::CMD_SAVE:
-                $this->{$cmd}();
-                break;
-
-            default:
-                throw new LogicException("Command '$cmd' is not yet implemented.");
-        }
+        match ($cmd) {
+            self::CMD_SEARCH, self::CMD_INDEX, self::CMD_SAVE => $this->{$cmd}(),
+            default => throw new LogicException("Command '$cmd' is not yet implemented."),
+        };
     }
 
     /**
@@ -160,9 +155,13 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
         $this->http->saveResponse(
             $this->http
                 ->response()
-                ->withBody(Streams::ofString(json_encode(
-                    $this->repository->metadata()->getRecordsByTerm($term)
-                )))
+                ->withBody(
+                    Streams::ofString(
+                        json_encode(
+                            $this->repository->metadata()->getRecordsByTerm($term)
+                        )
+                    )
+                )
                 ->withHeader('Content-Type', 'application/json; charset=utf-8')
         );
 

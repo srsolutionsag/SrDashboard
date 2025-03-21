@@ -1,16 +1,19 @@
 <?php
 
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
+
 declare(strict_types=1);
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
-
-require_once __DIR__ . '/../vendor/autoload.php';
-
-use srag\Plugins\SrDashboard\Util\SingletonTrait;
 use srag\Plugins\SrDashboard\ITranslator;
 
 /**
- * @author Thibeau Fuhrer <thibeau@sr.solutions>
+ * @author       Thibeau Fuhrer <thibeau@sr.solutions>
  * @noinspection AutoloadingIssuesInspection
  */
 class ilSrDashboardPlugin extends ilUserInterfaceHookPlugin implements ITranslator
@@ -37,6 +40,7 @@ class ilSrDashboardPlugin extends ilUserInterfaceHookPlugin implements ITranslat
     /**
      * @return string
      */
+    #[\Override]
     public function getPluginName(): string
     {
         return 'SrDashboard';

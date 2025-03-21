@@ -1,8 +1,14 @@
 <?php
 
-declare(strict_types=1);
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+declare(strict_types=1);
 
 use srag\Plugins\SrDashboard\Metadata\IMetadataRepository;
 use srag\Plugins\SrDashboard\Dashboard\IDashboardMode;
@@ -30,41 +36,6 @@ class ilSrDashboardMode implements IDashboardMode
     public const MODE_UNDEFINED = 'undefined';
 
     /**
-     * @var ServerRequestInterface
-     */
-    protected $request;
-
-    /**
-     * @var IMetadataRepository
-     */
-    protected $repository;
-
-    /**
-     * @var ViewControlFactory
-     */
-    protected $view_controls;
-
-    /**
-     * @var ITranslator
-     */
-    protected $translator;
-
-    /**
-     * @var IConfig
-     */
-    protected $config;
-
-    /**
-     * @var ilCtrl
-     */
-    protected $ctrl;
-
-    /**
-     * @var MetadataValueWrapper[]
-     */
-    protected $field_values;
-
-    /**
      * @var string[]
      */
     protected $modes;
@@ -72,28 +43,21 @@ class ilSrDashboardMode implements IDashboardMode
     /**
      * @param ServerRequestInterface $request
      * @param IMetadataRepository    $repository
-     * @param ViewControlFactory     $view_control_factory
+     * @param ViewControlFactory     $view_controls
      * @param ilCtrl                 $ctrl
      * @param ITranslator            $translator
      * @param IConfig                $config
-     * @param MetadataValueWrapper[] $adv_field_values
+     * @param MetadataValueWrapper[] $field_values
      */
     public function __construct(
-        ServerRequestInterface $request,
-        IMetadataRepository $repository,
-        ViewControlFactory $view_control_factory,
-        ilCtrl $ctrl,
-        ITranslator $translator,
-        IConfig $config,
-        array $adv_field_values
+        protected ServerRequestInterface $request,
+        protected IMetadataRepository $repository,
+        protected ViewControlFactory $view_controls,
+        protected \ilCtrl $ctrl,
+        protected ITranslator $translator,
+        protected IConfig $config,
+        protected array $field_values
     ) {
-        $this->request = $request;
-        $this->repository = $repository;
-        $this->view_controls = $view_control_factory;
-        $this->translator = $translator;
-        $this->config = $config;
-        $this->ctrl = $ctrl;
-        $this->field_values = $adv_field_values;
     }
 
     /**
@@ -102,9 +66,9 @@ class ilSrDashboardMode implements IDashboardMode
     private function sortFieldValues(): void
     {
         $regex = '/[\D]+(?<sorting>[\d]+)/';
-        usort($this->field_values, function (MetadataValueWrapper $m1, MetadataValueWrapper $m2) use ($regex) {
-            preg_match($regex, $m1->getValue(), $first_matches);
-            preg_match($regex, $m2->getValue(), $second_matches);
+        usort($this->field_values, function (MetadataValueWrapper $m1, MetadataValueWrapper $m2) use ($regex): int {
+            preg_match($regex, (string) $m1->getValue(), $first_matches);
+            preg_match($regex, (string) $m2->getValue(), $second_matches);
             $first_value = $first_matches['sorting'] ?? null;
             $second_value = $second_matches['sorting'] ?? null;
 
@@ -243,8 +207,7 @@ class ilSrDashboardMode implements IDashboardMode
         return
             $query_param ??
             $default_filter ??
-            self::MODE_ALL
-        ;
+            self::MODE_ALL;
     }
 
     /**
@@ -258,7 +221,6 @@ class ilSrDashboardMode implements IDashboardMode
         // default value after installation will be '' in the database.
         return (empty(($configured_label = $this->config->getUncategorisedLabel()))) ?
             $this->translator->txt(self::MODE_UNDEFINED) :
-            $configured_label
-        ;
+            $configured_label;
     }
 }

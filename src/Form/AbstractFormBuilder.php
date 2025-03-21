@@ -1,8 +1,14 @@
 <?php
 
-declare(strict_types=1);
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+declare(strict_types=1);
 
 namespace srag\Plugins\SrDashboard\Form;
 
@@ -22,31 +28,6 @@ abstract class AbstractFormBuilder implements IFormBuilder
     private const MSG_INVALID_REF_ID = 'msg_invalid_ref_id';
 
     /**
-     * @var ITranslator
-     */
-    protected $translator;
-
-    /**
-     * @var FormFactory
-     */
-    protected $forms;
-
-    /**
-     * @var FieldFactory
-     */
-    protected $fields;
-
-    /**
-     * @var Refinery
-     */
-    protected $refinery;
-
-    /**
-     * @var string
-     */
-    protected $form_action;
-
-    /**
      * @param ITranslator  $translator
      * @param FormFactory  $forms
      * @param FieldFactory $fields
@@ -54,17 +35,12 @@ abstract class AbstractFormBuilder implements IFormBuilder
      * @param string       $form_action
      */
     public function __construct(
-        ITranslator $translator,
-        FormFactory $forms,
-        FieldFactory $fields,
-        Refinery $refinery,
-        string $form_action
+        protected ITranslator $translator,
+        protected \ILIAS\UI\Component\Input\Container\Form\Factory $forms,
+        protected \ILIAS\UI\Component\Input\Field\Factory $fields,
+        protected Refinery $refinery,
+        protected string $form_action
     ) {
-        $this->translator = $translator;
-        $this->forms = $forms;
-        $this->fields = $fields;
-        $this->refinery = $refinery;
-        $this->form_action = $form_action;
     }
 
     /**
@@ -73,9 +49,7 @@ abstract class AbstractFormBuilder implements IFormBuilder
     protected function getRefIdValidationConstraint(): Constraint
     {
         return $this->refinery->custom()->constraint(
-            static function (int $ref_id): ?int {
-                return (ilObject2::_exists($ref_id, true)) ? $ref_id : null;
-            },
+            static fn(int $ref_id): ?int => (ilObject2::_exists($ref_id, true)) ? $ref_id : null,
             $this->translator->txt(self::MSG_INVALID_REF_ID)
         );
     }

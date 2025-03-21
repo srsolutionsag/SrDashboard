@@ -1,8 +1,14 @@
 <?php
 
-declare(strict_types=1);
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+declare(strict_types=1);
 
 use srag\Plugins\SrDashboard\Config\IConfigRepository;
 use srag\Plugins\SrDashboard\Config\IConfig;
@@ -15,16 +21,10 @@ use srag\Plugins\SrDashboard\Config\Config;
 class ilSrDashboardConfigRepository implements IConfigRepository
 {
     /**
-     * @var ilDBInterface
-     */
-    protected $database;
-
-    /**
      * @param ilDBInterface $database
      */
-    public function __construct(ilDBInterface $database)
+    public function __construct(protected \ilDBInterface $database)
     {
-        $this->database = $database;
     }
 
     /**
@@ -117,7 +117,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
 
     /**
      * @param string $identifier
-     * @param string|array  $configuration
+     * @param string|array $configuration
      */
     protected function updateSingleConfig(string $identifier, $configuration): void
     {
@@ -125,8 +125,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
 
         $configuration = (is_array($configuration)) ?
             $this->arrayToString($configuration) :
-            $configuration
-        ;
+            $configuration;
 
         $this->database->manipulateF(
             $query,

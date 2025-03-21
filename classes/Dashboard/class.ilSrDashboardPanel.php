@@ -1,8 +1,14 @@
 <?php
 
-declare(strict_types=1);
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+declare(strict_types=1);
 
 use srag\Plugins\SrDashboard\Dashboard\IDashboardFilter;
 use srag\Plugins\SrDashboard\Dashboard\IDashboardMode;
@@ -23,77 +29,29 @@ class ilSrDashboardPanel implements IDashboardPanel
     /**
      * @var array<string, ilObjectListGUI>
      */
-    protected static $list_gui_cache = [];
-    /**
-     * @var ilPDMembershipBlockGUI
-     */
-    protected $container;
-
-    /**
-     * @var IDashboardFilter
-     */
-    protected $filter;
-
-    /**
-     * @var IDashboardMode
-     */
-    protected $mode;
-
-    /**
-     * @var ITranslator
-     */
-    protected $translator;
-
-    /**
-     * @var IConfig
-     */
-    protected $config;
-
-    /**
-     * @var PanelFactory
-     */
-    protected $panel_factory;
-
-    /**
-     * @var Renderer
-     */
-    protected $renderer;
+    protected static array $list_gui_cache = [];
+    protected \ilMembershipBlockGUI $container;
+    protected Renderer $renderer;
 
     /**
      * @var array[]
      */
-    protected $objects;
+    protected array $objects;
 
-    /**
-     * @param IDashboardFilter $filter
-     * @param IDashboardMode   $mode
-     * @param PanelFactory     $panel_factory
-     * @param ITranslator      $translator
-     * @param IConfig          $config
-     * @param array            $objects
-     */
     public function __construct(
-        IDashboardFilter $filter,
-        IDashboardMode $mode,
-        PanelFactory $panel_factory,
-        ITranslator $translator,
-        IConfig $config,
+        protected IDashboardFilter $filter,
+        protected IDashboardMode $mode,
+        protected PanelFactory $panel_factory,
+        protected ITranslator $translator,
+        protected IConfig $config,
         array $objects
     ) {
-        $this->filter = $filter;
-        $this->mode = $mode;
-        $this->translator = $translator;
-        $this->config = $config;
-        $this->panel_factory = $panel_factory;
-        $this->objects = $mode->filter(
-            $filter->filter($objects)
+        $this->objects = $this->mode->filter(
+            $this->filter->filter($objects)
         );
-        $this->container = new ilPDMembershipBlockGUI();
+        $this->container = new ilMembershipBlockGUI();
     }
 
-    /**
-     * @return Panel
-     */
     public function getPanel(): Panel
     {
         $panel_content = array_merge([
@@ -132,10 +90,6 @@ class ilSrDashboardPanel implements IDashboardPanel
         return $list_items;
     }
 
-    /**
-     * @param string $type
-     * @return ilObjectListGUI
-     */
     protected function getListGUIByType(string $type): ilObjectListGUI
     {
         if (isset(self::$list_gui_cache[$type])) {

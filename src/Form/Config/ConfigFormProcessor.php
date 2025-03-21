@@ -1,8 +1,14 @@
 <?php
 
-declare(strict_types=1);
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+declare(strict_types=1);
 
 namespace srag\Plugins\SrDashboard\Form\Config;
 
@@ -19,22 +25,16 @@ use srag\Plugins\SrDashboard\Config\IConfig;
 class ConfigFormProcessor extends AbstractFormProcessor
 {
     /**
-     * @var IConfigRepository
-     */
-    protected $repository;
-
-    /**
      * @param IConfigRepository      $repository
      * @param ServerRequestInterface $request
      * @param UIForm                 $form
      */
     public function __construct(
-        IConfigRepository $repository,
+        protected IConfigRepository $repository,
         ServerRequestInterface $request,
         UIForm $form
     ) {
         parent::__construct($request, $form);
-        $this->repository = $repository;
     }
 
     /**

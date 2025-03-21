@@ -1,11 +1,18 @@
 <?php
 
-declare(strict_types=1);
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+declare(strict_types=1);
 
 namespace srag\Plugins\SrDashboard\Form;
 
+use ILIAS\UI\Component\Input\Container\Container;
 use ILIAS\UI\Component\Input\Container\Form\Form as UIForm;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -17,7 +24,7 @@ abstract class AbstractFormProcessor implements IFormProcessor
     /**
      * @var UIForm
      */
-    protected $form;
+    protected Container $form;
 
     /**
      * @param ServerRequestInterface $request
@@ -61,10 +68,11 @@ abstract class AbstractFormProcessor implements IFormProcessor
     /**
      * This method MUST process the provided POST-data.
      *
-     * The method is only called when @see AbstractFormProcessor::isValid()
-     * returned true.
+     * The method is only called when @param array $post_data
      *
-     * @param array $post_data
+     * @see AbstractFormProcessor::isValid()
+     *      returned true.
+     *
      */
     abstract protected function processData(array $post_data): void;
 }

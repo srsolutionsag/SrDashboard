@@ -1,8 +1,14 @@
 <?php
 
-declare(strict_types=1);
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+declare(strict_types=1);
 
 namespace srag\Plugins\SrDashboard\Config;
 
@@ -15,117 +21,51 @@ class Config implements IConfig
     public const FAVORITES_MODE_CORE = 1;
 
     /**
-     * @var string|null
-     */
-    protected $title;
-
-    /**
-     * @var int[]
-     */
-    protected $metadata_set;
-
-    /**
-     * @var string|null
-     */
-    protected $default_filter;
-
-    /**
-     * @var bool
-     */
-    protected $store_active_filter_in_session;
-
-    /**
-     * @var string[]
-     */
-    protected $visible_obj_types;
-
-    /**
-     * @var string|null
-     */
-    protected $uncategorised_label;
-
-    /**
-     * @var bool
-     */
-    protected $is_filter_case_sensitive;
-
-    /**
-     * @var int
-     */
-    protected $show_favorites_mode = self::FAVORITES_MODE_OFF;
-
-    /**
      * @param int[]       $metadata_set
      * @param string[]    $visible_obj_types
      * @param string|null $default_filter
-     * @param bool $store_active_filter_in_session
+     * @param bool        $store_active_filter_in_session
      * @param string|null $title
      */
     public function __construct(
-        array $metadata_set,
-        array $visible_obj_types = [],
-        string $default_filter = null,
-        bool $store_active_filter_in_session = false,
-        string $title = null,
-        string $uncategorised_label = null,
-        bool $is_filter_case_sensitive = false,
-        int $show_favorites_mode = self::FAVORITES_MODE_OFF
+        protected array $metadata_set,
+        protected array $visible_obj_types = [],
+        protected ?string $default_filter = null,
+        protected bool $store_active_filter_in_session = false,
+        protected ?string $title = null,
+        protected ?string $uncategorised_label = null,
+        protected bool $is_filter_case_sensitive = false,
+        protected int $show_favorites_mode = self::FAVORITES_MODE_OFF
     ) {
-        $this->title = $title;
-        $this->metadata_set = $metadata_set;
-        $this->default_filter = $default_filter;
-        $this->store_active_filter_in_session = $store_active_filter_in_session;
-        $this->visible_obj_types = $visible_obj_types;
-        $this->uncategorised_label = $uncategorised_label;
-        $this->is_filter_case_sensitive = $is_filter_case_sensitive;
-        $this->show_favorites_mode = $show_favorites_mode;
     }
 
-    /**
-     * @inheritdoc
-     */
     public function getTitle(): ?string
     {
         return $this->title;
     }
 
-    /**
-     * @inheritdoc
-     */
     public function setTitle(?string $title): IConfig
     {
         $this->title = $title;
         return $this;
     }
 
-    /**
-     * @inheritdoc
-     */
     public function getMetadataSet(): array
     {
         return $this->metadata_set;
     }
 
-    /**
-     * @inheritdoc
-     */
     public function setMetadataSet(array $set): IConfig
     {
         $this->metadata_set = $set;
         return $this;
     }
 
-    /**
-     * @inheritDoc
-     */
     public function getDefaultFilter(): ?string
     {
         return $this->default_filter;
     }
 
-    /**
-     * @inheritDoc
-     */
     public function setDefaultFilter(?string $filter): IConfig
     {
         $this->default_filter = $filter;
@@ -143,17 +83,11 @@ class Config implements IConfig
         return $this;
     }
 
-    /**
-     * @inheritDoc
-     */
     public function getVisibleObjectTypes(): array
     {
         return $this->visible_obj_types;
     }
 
-    /**
-     * @inheritDoc
-     */
     public function setVisibleObjectTypes(array $types): IConfig
     {
         $this->visible_obj_types = $types;

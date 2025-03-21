@@ -1,8 +1,14 @@
 <?php
 
-declare(strict_types=1);
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
+ *
+ * https://sr.solutions
+ *
+ *********************************************************************/
 
-/* Copyright (c) 2022 Thibeau Fuhrer <thibeau@sr.solutions> Extended GPL, see docs/LICENSE */
+declare(strict_types=1);
 
 use srag\Plugins\SrDashboard\Metadata\IMetadataRepository;
 use srag\Plugins\SrDashboard\Metadata\MetadataValueWrapper;
@@ -15,23 +21,11 @@ use srag\Plugins\SrDashboard\Config\IConfig;
 class ilSrDashboardMetadataRepository implements IMetadataRepository
 {
     /**
-     * @var IConfig
-     */
-    protected $config;
-
-    /**
-     * @var ilDBInterface
-     */
-    protected $database;
-
-    /**
-     * @param IConfig       $config
+     * @param IConfig $config
      * @param ilDBInterface $database
      */
-    public function __construct(IConfig $config, ilDBInterface $database)
+    public function __construct(protected IConfig $config, protected \ilDBInterface $database)
     {
-        $this->config = $config;
-        $this->database = $database;
     }
 
     /**
@@ -40,11 +34,11 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
     public function getRecordsByTerm(string $term): array
     {
         $query = "
-            SELECT DISTINCT(vals.field_id) as value, field.title as display, field.title as searchBy 
+            SELECT DISTINCT(vals.field_id) as value, field.title as display, field.title as searchBy
                 FROM adv_md_values_ltext AS vals
                 LEFT JOIN adv_md_field_int AS field ON field.field_id = vals.field_id
                 WHERE field.title like %s
-                AND vals.disabled = 0 
+                AND vals.disabled = 0
             ;
         ";
 
@@ -137,14 +131,11 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
      * @param ilADT $field
      * @return mixed
      */
-    protected function getAdtValue(ilADT $field)
+    protected function getAdtValue(ilADT $field): ?string
     {
-        switch (true) {
-            case ($field instanceof ilADTText):
-                return $field->getText();
-
-            default:
-                return null;
+        if ($field instanceof ilADTText) {
+            return $field->getText();
         }
+        return null;
     }
 }
