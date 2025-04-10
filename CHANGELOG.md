@@ -1,5 +1,8 @@
 # Changelog
 
+## Version 3.0.0
+- [FEATURE] ILIAS 9 Support
+
 ## Version 2.0.0
 - [FIX] Apply Code-Style
 - [FIX] php 8 syntax
