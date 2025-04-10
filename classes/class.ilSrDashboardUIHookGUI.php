@@ -18,7 +18,7 @@ use srag\Plugins\SrDashboard\Config\Config;
  */
 class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
 {
-    protected const MAIN_COMP = 'Services/Dashboard';
+    protected const MAIN_COMP = 'components/ILIAS/Dashboard';
     protected const MAIN_PART = 'center_column';
 
     #[\Override]
