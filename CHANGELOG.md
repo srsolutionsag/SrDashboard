@@ -1,4 +1,16 @@
-# SrDashboard Changelog
+# Changelog
+
+## Version 2.0.0
+- [FIX] Apply Code-Style
+- [FIX] php 8 syntax
+- [FIX] wrong method signature
+- [FEATURE] ILIAS 8 compatibility
+- [FIX] check configuration value to be available in form
+- [FIX] sort items by title
+- [FEATURE] use first element as default filter
+- [FEATURE] Option to show favorites above
+- [FIX] updated labels und bylines in comfiguration
+- [FIX] use multiselect for metadata selection
 
 # v1.4.1
 
