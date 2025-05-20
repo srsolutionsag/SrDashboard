@@ -52,8 +52,8 @@ class ConfigFormProcessor extends AbstractFormProcessor
     {
         $this->repository->store(
             new Config(
-                $post_data[IConfig::CNF_METADATA_SET],
-                $post_data[IConfig::CNF_VISIBLE_TYPES],
+                $post_data[IConfig::CNF_METADATA_SET] ?? [],
+                $post_data[IConfig::CNF_VISIBLE_TYPES] ?? [],
                 $post_data[IConfig::CNF_DEFAULT_FILTER] ?? null,
                 $post_data[IConfig::CNF_STORE_ACTIVE_FILTER_IN_SESSION] ?? false,
                 $post_data[IConfig::CNF_TITLE] ?? null,
