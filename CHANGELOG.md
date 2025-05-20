@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 3.0.1
+- [FIX] Default Values in Settings Form
+- [FIX] Favourites not working
+
 ## Version 3.0.0
 - [FEATURE] ILIAS 9 Support
 
