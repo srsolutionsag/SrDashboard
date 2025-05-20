@@ -112,7 +112,7 @@ class ilSrDashboardUIHookGUI extends ilUIHookPluginGUI
 
     private function prependCoreFavorites(string $content): string
     {
-        $block = new ilPDSelectedItemsBlockGUI();
+        $block = new ilSelectedItemsBlockGUI();
 
         return $block->getHTML() . $content;
     }
