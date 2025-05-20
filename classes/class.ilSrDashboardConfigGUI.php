@@ -188,9 +188,6 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
         );
     }
 
-    /**
-     * @return string
-     */
     protected function getAjaxSource(): string
     {
         return $this->ctrl->getLinkTargetByClass(
@@ -201,9 +198,6 @@ class ilSrDashboardConfigGUI extends ilPluginConfigGUI implements ICommandClass
         );
     }
 
-    /**
-     * @return string
-     */
     protected function getFormAction(): string
     {
         return $this->ctrl->getFormActionByClass(

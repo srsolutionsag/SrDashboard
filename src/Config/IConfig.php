@@ -57,15 +57,8 @@ interface IConfig
      */
     public const CNF_SHOW_FAVORITES_MODE = 'show_favorites_mode';
 
-    /**
-     * @return string|null
-     */
     public function getTitle(): ?string;
 
-    /**
-     * @param string|null $title
-     * @return IConfig
-     */
     public function setTitle(?string $title): IConfig;
 
     /**
@@ -75,41 +68,19 @@ interface IConfig
 
     /**
      * @param int[] $set
-     * @return IConfig
      */
     public function setMetadataSet(array $set): IConfig;
 
-    /**
-     * @return string|null
-     */
     public function getDefaultFilter(): ?string;
 
-    /**
-     * @param string|null $filter
-     * @return IConfig
-     */
     public function setDefaultFilter(?string $filter): IConfig;
 
-    /**
-     * @return bool
-     */
     public function storeActiveFilterInSession(): bool;
 
-    /**
-     * @param bool $store_active_filter_in_session
-     * @return IConfig
-     */
     public function setStoreActiveFilterInSession(bool $store_active_filter_in_session): IConfig;
 
-    /**
-     * @return array
-     */
     public function getVisibleObjectTypes(): array;
 
-    /**
-     * @param array $types
-     * @return IConfig
-     */
     public function setVisibleObjectTypes(array $types): IConfig;
 
     public function getUncategorisedLabel(): ?string;

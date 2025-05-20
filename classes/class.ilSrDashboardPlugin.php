@@ -37,9 +37,6 @@ class ilSrDashboardPlugin extends ilUserInterfaceHookPlugin implements ITranslat
         return self::$instance;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
     public function getPluginName(): string
     {

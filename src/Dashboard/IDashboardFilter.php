@@ -17,8 +17,5 @@ use ILIAS\UI\Component\Input\Container\Filter\Filter;
  */
 interface IDashboardFilter extends IObjectFilterAware
 {
-    /**
-     * @return Filter
-     */
     public function getFilter(): Filter;
 }

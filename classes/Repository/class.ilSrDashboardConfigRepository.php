@@ -20,16 +20,10 @@ use srag\Plugins\SrDashboard\Config\Config;
  */
 class ilSrDashboardConfigRepository implements IConfigRepository
 {
-    /**
-     * @param ilDBInterface $database
-     */
     public function __construct(protected \ilDBInterface $database)
     {
     }
 
-    /**
-     * @inheritdoc
-     */
     public function get(): IConfig
     {
         $query = "SELECT identifier, configuration FROM srdashboard_config;";
@@ -85,8 +79,6 @@ class ilSrDashboardConfigRepository implements IConfigRepository
     /**
      * There are no insert statements needed, since a default value should
      * always be added in dbupdate.php.
-     *
-     * @inheritdoc
      */
     public function store(IConfig $config): IConfig
     {
@@ -102,9 +94,6 @@ class ilSrDashboardConfigRepository implements IConfigRepository
         return $config;
     }
 
-    /**
-     * @inheritdoc
-     */
     public function reset(IConfig $config): IConfig
     {
         $empty_config = $this->empty();
@@ -115,11 +104,7 @@ class ilSrDashboardConfigRepository implements IConfigRepository
         return $config;
     }
 
-    /**
-     * @param string $identifier
-     * @param string|array $configuration
-     */
-    protected function updateSingleConfig(string $identifier, $configuration): void
+    protected function updateSingleConfig(string $identifier, string|array $configuration): void
     {
         $query = "UPDATE srdashboard_config SET configuration = %s WHERE identifier = %s;";
 
@@ -137,11 +122,6 @@ class ilSrDashboardConfigRepository implements IConfigRepository
         );
     }
 
-    /**
-     * @param string $string
-     * @param bool   $is_int
-     * @return array
-     */
     protected function stringToArray(string $string, bool $is_int = false): array
     {
         if (empty($string)) {
@@ -157,10 +137,6 @@ class ilSrDashboardConfigRepository implements IConfigRepository
         return $array;
     }
 
-    /**
-     * @param array $array
-     * @return string
-     */
     protected function arrayToString(array $array): string
     {
         if (empty($array)) {
@@ -170,9 +146,6 @@ class ilSrDashboardConfigRepository implements IConfigRepository
         return implode(',', $array);
     }
 
-    /**
-     * @return IConfig
-     */
     protected function empty(): IConfig
     {
         return new Config([], [], null, false, null);

@@ -24,10 +24,6 @@ class ilSrDashboardRepository implements IRepository
 
     protected \ilSrDashboardMetadataRepository $metadata_repository;
 
-    /**
-     * @param ilPDSelectedItemsBlockMembershipsProvider $provider
-     * @param ilDBInterface                             $database
-     */
     public function __construct(
         protected \ilPDSelectedItemsBlockMembershipsProvider $provider,
         ilDBInterface $database
@@ -39,25 +35,16 @@ class ilSrDashboardRepository implements IRepository
         );
     }
 
-    /**
-     * @inheritDoc
-     */
     public function config(): IConfigRepository
     {
         return $this->config_repository;
     }
 
-    /**
-     * @inheritDoc
-     */
     public function metadata(): IMetadataRepository
     {
         return $this->metadata_repository;
     }
 
-    /**
-     * @inheritdoc
-     */
     public function getJoinedObjects(): array
     {
         return $this->provider->getItems(

@@ -15,9 +15,5 @@ namespace srag\Plugins\SrDashboard;
  */
 interface ITranslator
 {
-    /**
-     * @param string $lang_var
-     * @return string
-     */
     public function txt(string $lang_var): string;
 }

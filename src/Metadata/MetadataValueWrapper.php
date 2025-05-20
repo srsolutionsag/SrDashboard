@@ -18,25 +18,17 @@ namespace srag\Plugins\SrDashboard\Metadata;
 class MetadataValueWrapper
 {
     /**
-     * @param int        $record_id
-     * @param int        $field_id
      * @param mixed|null $value
      */
     public function __construct(protected int $record_id, protected int $field_id, protected $value)
     {
     }
 
-    /**
-     * @return int
-     */
     public function getRecordId(): int
     {
         return $this->record_id;
     }
 
-    /**
-     * @return int
-     */
     public function getFieldId(): int
     {
         return $this->field_id;

@@ -17,8 +17,5 @@ use ILIAS\UI\Component\Panel\Panel;
  */
 interface IDashboardPanel
 {
-    /**
-     * @return Panel
-     */
     public function getPanel(): Panel;
 }

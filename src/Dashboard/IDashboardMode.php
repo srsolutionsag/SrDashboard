@@ -17,8 +17,5 @@ use ILIAS\UI\Component\ViewControl\Mode;
  */
 interface IDashboardMode extends IObjectFilterAware
 {
-    /**
-     * @return Mode
-     */
     public function getMode(): Mode;
 }

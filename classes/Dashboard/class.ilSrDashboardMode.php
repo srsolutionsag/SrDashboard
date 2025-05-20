@@ -41,12 +41,6 @@ class ilSrDashboardMode implements IDashboardMode
     protected $modes;
 
     /**
-     * @param ServerRequestInterface $request
-     * @param IMetadataRepository    $repository
-     * @param ViewControlFactory     $view_controls
-     * @param ilCtrl                 $ctrl
-     * @param ITranslator            $translator
-     * @param IConfig                $config
      * @param MetadataValueWrapper[] $field_values
      */
     public function __construct(
@@ -60,9 +54,6 @@ class ilSrDashboardMode implements IDashboardMode
     ) {
     }
 
-    /**
-     * @return void
-     */
     private function sortFieldValues(): void
     {
         $regex = '/[\D]+(?<sorting>[\d]+)/';
@@ -79,9 +70,6 @@ class ilSrDashboardMode implements IDashboardMode
         });
     }
 
-    /**
-     * @return Mode
-     */
     public function getMode(): Mode
     {
         $active_mode = $this->getActiveMode();
@@ -104,9 +92,6 @@ class ilSrDashboardMode implements IDashboardMode
         )->withActive($active_mode);
     }
 
-    /**
-     * @inheritDoc
-     */
     public function filter(array $objects): array
     {
         $active_mode = $this->getActiveMode();
@@ -139,9 +124,6 @@ class ilSrDashboardMode implements IDashboardMode
         return $results;
     }
 
-    /**
-     * @return Generator
-     */
     protected function getModes(): Generator
     {
         yield "{$this->translator->txt(self::MODE_ALL)}" => "{$this->getModeTarget(self::MODE_ALL)}";
@@ -159,10 +141,6 @@ class ilSrDashboardMode implements IDashboardMode
         yield $this->getUndefinedLabel() => $this->getModeTarget(self::MODE_UNDEFINED);
     }
 
-    /**
-     * @param string $filter
-     * @return string
-     */
     protected function getModeTarget(string $filter): string
     {
         $this->ctrl->setParameterByClass(
@@ -177,9 +155,6 @@ class ilSrDashboardMode implements IDashboardMode
         );
     }
 
-    /**
-     * @return string
-     */
     protected function getActiveMode(): string
     {
         $query_param = $this->request->getQueryParams()[self::QUERY_PARAM_SHOW_BY] ?? null;
@@ -212,8 +187,6 @@ class ilSrDashboardMode implements IDashboardMode
 
     /**
      * helper function that returns the correct 'undefined' label name.
-     *
-     * @return string
      */
     protected function getUndefinedLabel(): string
     {

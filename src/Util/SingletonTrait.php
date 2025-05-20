@@ -22,9 +22,6 @@ trait SingletonTrait
      */
     protected static $singleton_instance;
 
-    /**
-     * @return self
-     */
     public static function getInstance(): self
     {
         if (!isset(self::$singleton_instance)) {
@@ -46,6 +43,7 @@ trait SingletonTrait
     public function __wakeup()
     {
     }
+
     public function __clone()
     {
     }

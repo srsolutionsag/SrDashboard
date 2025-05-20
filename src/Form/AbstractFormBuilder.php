@@ -15,8 +15,6 @@ namespace srag\Plugins\SrDashboard\Form;
 use srag\Plugins\SrDashboard\ITranslator;
 use ILIAS\Refinery\Factory as Refinery;
 use ILIAS\Refinery\Constraint;
-use ILIAS\UI\Component\Input\Container\Form\Factory as FormFactory;
-use ILIAS\UI\Component\Input\Field\Factory as FieldFactory;
 use ilObject2;
 
 /**
@@ -27,13 +25,6 @@ abstract class AbstractFormBuilder implements IFormBuilder
     // AbstractFormBuilder language variables:
     private const MSG_INVALID_REF_ID = 'msg_invalid_ref_id';
 
-    /**
-     * @param ITranslator  $translator
-     * @param FormFactory  $forms
-     * @param FieldFactory $fields
-     * @param Refinery     $refinery
-     * @param string       $form_action
-     */
     public function __construct(
         protected ITranslator $translator,
         protected \ILIAS\UI\Component\Input\Container\Form\Factory $forms,
@@ -43,9 +34,6 @@ abstract class AbstractFormBuilder implements IFormBuilder
     ) {
     }
 
-    /**
-     * @return Constraint
-     */
     protected function getRefIdValidationConstraint(): Constraint
     {
         return $this->refinery->custom()->constraint(

@@ -17,8 +17,5 @@ use ILIAS\UI\Component\Input\Container\Form\Form as UIForm;
  */
 interface IFormBuilder
 {
-    /**
-     * @return UIForm
-     */
     public function getForm(): UIForm;
 }

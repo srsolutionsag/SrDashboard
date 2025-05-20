@@ -12,7 +12,6 @@ declare(strict_types=1);
 
 namespace srag\Plugins\SrDashboard\Form;
 
-use ILIAS\UI\Component\Input\Container\Container;
 use ILIAS\UI\Component\Input\Container\Form\Form as UIForm;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -21,23 +20,13 @@ use Psr\Http\Message\ServerRequestInterface;
  */
 abstract class AbstractFormProcessor implements IFormProcessor
 {
-    /**
-     * @var UIForm
-     */
-    protected Container $form;
+    protected UIForm $form;
 
-    /**
-     * @param ServerRequestInterface $request
-     * @param UIForm                 $form
-     */
     public function __construct(ServerRequestInterface $request, UIForm $form)
     {
         $this->form = $form->withRequest($request);
     }
 
-    /**
-     * @inheritDoc
-     */
     public function processForm(): bool
     {
         $data = $this->form->getData();
@@ -49,9 +38,6 @@ abstract class AbstractFormProcessor implements IFormProcessor
         return false;
     }
 
-    /**
-     * @inheritDoc
-     */
     public function getProcessedForm(): UIForm
     {
         return $this->form;
@@ -59,9 +45,6 @@ abstract class AbstractFormProcessor implements IFormProcessor
 
     /**
      * This method MUST return whether the provided POST-data is valid or not.
-     *
-     * @param array $post_data
-     * @return bool
      */
     abstract protected function isValid(array $post_data): bool;
 

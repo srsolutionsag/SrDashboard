@@ -15,6 +15,7 @@ use srag\Plugins\SrDashboard\ITranslator;
 use ILIAS\UI\Component\Input\Container\Filter\Filter;
 use ILIAS\UI\Component\Input\Field\Factory as FieldFactory;
 use srag\Plugins\SrDashboard\Config\IConfig;
+use ILIAS\UI\Component\Input\Container\Filter\FilterInput;
 
 /**
  * @author       Thibeau Fuhrer <thibeau@sr.solutions>
@@ -85,7 +86,7 @@ class ilSrDashboardFilter implements IDashboardFilter
     }
 
     /**
-     * @return Filter[]
+     * @return FilterInput[]
      */
     protected function getFilterInputs(): array
     {
@@ -112,9 +113,6 @@ class ilSrDashboardFilter implements IDashboardFilter
         return [true, true];
     }
 
-    /**
-     * @return array|null
-     */
     protected function getSubmittedData(): ?array
     {
         /** @var $filter Standard */

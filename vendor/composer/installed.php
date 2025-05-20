@@ -3,7 +3,7 @@
         'name' => 'srag/sr-dashboard',
         'pretty_version' => 'dev-develop',
         'version' => 'dev-develop',
-        'reference' => '01a43ec6d5bc1e2403480bfc87c5eb429ff0c752',
+        'reference' => 'c003af482d333687605b973af057fca2bb7f0403',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'srag/sr-dashboard' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => '01a43ec6d5bc1e2403480bfc87c5eb429ff0c752',
+            'reference' => 'c003af482d333687605b973af057fca2bb7f0403',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

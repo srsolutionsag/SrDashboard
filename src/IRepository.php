@@ -18,14 +18,8 @@ use srag\Plugins\SrDashboard\Metadata\IMetadataRepository;
  */
 interface IRepository
 {
-    /**
-     * @return IConfigRepository
-     */
     public function config(): IConfigRepository;
 
-    /**
-     * @return IMetadataRepository
-     */
     public function metadata(): IMetadataRepository;
 
     /**

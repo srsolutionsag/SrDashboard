@@ -24,11 +24,6 @@ use srag\Plugins\SrDashboard\Config\IConfig;
  */
 class ConfigFormProcessor extends AbstractFormProcessor
 {
-    /**
-     * @param IConfigRepository      $repository
-     * @param ServerRequestInterface $request
-     * @param UIForm                 $form
-     */
     public function __construct(
         protected IConfigRepository $repository,
         ServerRequestInterface $request,
@@ -37,17 +32,11 @@ class ConfigFormProcessor extends AbstractFormProcessor
         parent::__construct($request, $form);
     }
 
-    /**
-     * @inheritDoc
-     */
     protected function isValid(array $post_data): bool
     {
         return !empty($post_data[IConfig::CNF_METADATA_SET]);
     }
 
-    /**
-     * @inheritDoc
-     */
     protected function processData(array $post_data): void
     {
         $this->repository->store(

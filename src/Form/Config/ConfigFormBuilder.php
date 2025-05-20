@@ -42,15 +42,6 @@ class ConfigFormBuilder extends AbstractFormBuilder
     protected const INPUT_SHOW_FAVORITES_MODE = 'config_input_show_favorites_mode';
     protected const MSG_EMPTY_VALUE = 'msg_empty_value';
 
-    /**
-     * @param ITranslator  $translator
-     * @param FormFactory  $forms
-     * @param FieldFactory $fields
-     * @param Refinery     $refinery
-     * @param IConfig      $config
-     * @param string       $form_action
-     * @param string       $ajax_source
-     */
     public function __construct(
         ITranslator $translator,
         FormFactory $forms,
@@ -64,9 +55,6 @@ class ConfigFormBuilder extends AbstractFormBuilder
         parent::__construct($translator, $forms, $fields, $refinery, $form_action);
     }
 
-    /**
-     * @inheritDoc
-     */
     public function getForm(): UIForm
     {
         $inputs[IConfig::CNF_TITLE] = $this->fields->text(
@@ -112,7 +100,6 @@ class ConfigFormBuilder extends AbstractFormBuilder
                     : \ilSrDashboardMode::MODE_ALL
             );
 
-
         $inputs[IConfig::CNF_STORE_ACTIVE_FILTER_IN_SESSION] = $this->fields->checkbox(
             $this->translator->txt(self::INPUT_STORE_ACTIVE_FILTER_IN_SESSION),
             $this->translator->txt(self::INPUT_STORE_ACTIVE_FILTER_IN_SESSION . '_byline')
@@ -152,8 +139,6 @@ class ConfigFormBuilder extends AbstractFormBuilder
      * Returns a constraint that ensures a submitted value is not empty.
      * This is primarily done because the withRequired() on tag inputs
      * doesn't quite work yet.
-     *
-     * @return Constraint
      */
     protected function getNotEmptyValidationConstraint(): Constraint
     {
@@ -179,56 +164,11 @@ class ConfigFormBuilder extends AbstractFormBuilder
      * Extends a tag-input instance to load tags or options from the ajax
      * source of this class. The ajax source must return array[], whereas
      * the sub-arrays have the keys 'value', 'display', and 'searchBy'.
-     *
-     * @return Closure
      */
     protected function getAjaxMetadataClosure(): Closure
     {
         // ILIAS 6 does not yet use the tagify library and without
         // it the ajax source cannot be implemented.
-        if (version_compare(ILIAS_VERSION_NUMERIC, '7.0', '<')) {
-            return static fn($id): string => '';
-        }
-
-        return fn($id): string => "
-                var {$id}_requests = [];
-                let searchMetadata = async function (event) {
-                    let tag = il.UI.Input.tagInput.getTagifyInstance('$id')
-                    let value = event.detail.value;
-
-                    // abort if value has not at least two characters.
-                    // if (1 < value.length) { return; }
-
-                    // show the loading animation and hide the suggestions.
-                    tag.loading(true);
-                    tag.dropdown.hide();
-
-                    // kill the last request before starting a new one.
-                    if (0 < {$id}_requests.length) {
-                        for (let i = 0; i < {$id}_requests.length; i++) {
-                            {$id}_requests[i].abort();
-                        }
-                    }
-
-                    // fetch suggestions asynchronously and store the
-                    // current request in the array.
-                    {$id}_requests.push($.ajax({
-                        type: 'GET',
-                        url: encodeURI('$this->ajax_source' + '&term=' + value),
-                        success: response => {
-                            // update whitelist, hide loading animation and
-                            // show the suggestions.
-                            tag.settings.whitelist = response;
-                            tag.loading(false);
-                            tag.dropdown.show();
-                        },
-                    }));
-                }
-
-                $(document).ready(function () {
-                    let tag = il.UI.Input.tagInput.getTagifyInstance('$id');
-                    tag.on('input', searchMetadata);
-                });
-            ";
+        return static fn($id): string => '';
     }
 }

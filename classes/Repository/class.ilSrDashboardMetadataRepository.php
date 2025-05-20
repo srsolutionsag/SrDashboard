@@ -20,17 +20,10 @@ use srag\Plugins\SrDashboard\Config\IConfig;
  */
 class ilSrDashboardMetadataRepository implements IMetadataRepository
 {
-    /**
-     * @param IConfig $config
-     * @param ilDBInterface $database
-     */
     public function __construct(protected IConfig $config, protected \ilDBInterface $database)
     {
     }
 
-    /**
-     * @inheritdoc
-     */
     public function getRecordsByTerm(string $term): array
     {
         $query = "
@@ -53,9 +46,6 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
         );
     }
 
-    /**
-     * @inheritdoc
-     */
     public function getPossibleFieldValues(array $objects): array
     {
         $metadata = [];
@@ -68,9 +58,6 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
         return $metadata;
     }
 
-    /**
-     * @inheritDoc
-     */
     public function getFieldValuesByObject(int $obj_id): array
     {
         $metadata_set = $this->config->getMetadataSet();
@@ -127,10 +114,6 @@ class ilSrDashboardMetadataRepository implements IMetadataRepository
         return $fields;
     }
 
-    /**
-     * @param ilADT $field
-     * @return mixed
-     */
     protected function getAdtValue(ilADT $field): ?string
     {
         if ($field instanceof ilADTText) {

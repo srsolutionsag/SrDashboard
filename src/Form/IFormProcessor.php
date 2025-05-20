@@ -17,13 +17,7 @@ use ILIAS\UI\Component\Input\Container\Form\Form as UIForm;
  */
 interface IFormProcessor
 {
-    /**
-     * @return bool
-     */
     public function processForm(): bool;
 
-    /**
-     * @return UIForm
-     */
     public function getProcessedForm(): UIForm;
 }

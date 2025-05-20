@@ -21,11 +21,8 @@ class Config implements IConfig
     public const FAVORITES_MODE_CORE = 1;
 
     /**
-     * @param int[]       $metadata_set
-     * @param string[]    $visible_obj_types
-     * @param string|null $default_filter
-     * @param bool        $store_active_filter_in_session
-     * @param string|null $title
+     * @param int[]    $metadata_set
+     * @param string[] $visible_obj_types
      */
     public function __construct(
         protected array $metadata_set,
