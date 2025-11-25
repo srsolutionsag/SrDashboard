@@ -1,7 +1,7 @@
 <?php
 
 $id = "srdashboard";
-$version = '3.0.1';
+$version = '4.0.0';
 $ilias_min_version = "10.000";
 $ilias_max_version = "10.999";
 

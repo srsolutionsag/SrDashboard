@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 4.0.0
+- [FIX] Applied ILIAS 10 Rectors and Code Style
+- [FEATURE] ILIAS 10 Support
+
 ## Version 3.0.1
 - [FIX] Default Values in Settings Form
 - [FIX] Favourites not working
